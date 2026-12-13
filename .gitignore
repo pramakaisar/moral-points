@@ -1,0 +1,15 @@
+# keys and local environments: never commit
+.env
+*.env
+.venv/
+kit/.venv/
+# fresh kit runs (copy finished runs into data/ by hand, see README)
+kit/results/
+__pycache__/
+*.pyc
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg

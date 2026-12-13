@@ -1,0 +1,10 @@
+{
+ "direct_fit": {
+  "median_factor": 1.0718176002237376,
+  "worst_factor": 1.2796213462794936
+ },
+ "kit_two_step": {
+  "median_factor": 1.6921839911877172,
+  "worst_factor": 3.013009816140248
+ }
+}

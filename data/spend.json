@@ -1,0 +1,15 @@
+{
+ "gemma-4-31b": 0.391291,
+ "gpt-oss-120b": 0.579715,
+ "qwen3.8-27b": 0.579028,
+ "deepseek-v4.1-flash": 0.296637,
+ "kimi-k3": 0.027116,
+ "glm-5.3-flash": 0.506119,
+ "gemma-4-2b": 0.0,
+ "gemma-4-4b": 0.0,
+ "gpt-oss-20b": 0.202929,
+ "gemini-3.1-flash-lite": 0.626091,
+ "gpt-5-nano": 0.340723,
+ "qwen3.8-flash": 0.435039,
+ "claude-haiku-5.5": 0.383061
+}

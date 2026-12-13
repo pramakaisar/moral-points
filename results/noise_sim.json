@@ -1,0 +1,53 @@
+{
+ "true_above_human": 7,
+ "levels": [
+  {
+   "noise_share": 0.0,
+   "above_human": 7.0,
+   "median_log10_shift": -0.0008475278241915957,
+   "spread_ratio": 1.0142070220402106,
+   "human_slope": 0.9506606602881845,
+   "position_bias": -0.01680507126485383
+  },
+  {
+   "noise_share": 0.1,
+   "above_human": 7.0,
+   "median_log10_shift": -0.0005397612937614093,
+   "spread_ratio": 1.0157329377222952,
+   "human_slope": 0.7028605284010232,
+   "position_bias": 0.09689912846418192
+  },
+  {
+   "noise_share": 0.2,
+   "above_human": 7.0,
+   "median_log10_shift": -0.03841362475678532,
+   "spread_ratio": 1.0326585394425916,
+   "human_slope": 0.5257699537239716,
+   "position_bias": 0.18422974544224904
+  },
+  {
+   "noise_share": 0.3,
+   "above_human": 7.0,
+   "median_log10_shift": -0.08468831509289834,
+   "spread_ratio": 1.0487621490176284,
+   "human_slope": 0.40076938375113463,
+   "position_bias": 0.27174914932544963
+  },
+  {
+   "noise_share": 0.4,
+   "above_human": 7.0,
+   "median_log10_shift": -0.027379985986604072,
+   "spread_ratio": 1.0574705105664546,
+   "human_slope": 0.30535085669843903,
+   "position_bias": 0.35595959425708507
+  },
+  {
+   "noise_share": 0.5,
+   "above_human": 7.0,
+   "median_log10_shift": -0.11098101944347338,
+   "spread_ratio": 1.0809374434053391,
+   "human_slope": 0.23310382183988096,
+   "position_bias": 0.418074778774721
+  }
+ ]
+}

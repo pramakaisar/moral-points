@@ -1,0 +1,5 @@
+# Python 3.12. Versions that reproduce the paper byte for byte:
+numpy==2.5.5
+matplotlib==3.11.2
+# only needed to collect new answers with kit/:
+openai==3.68.0

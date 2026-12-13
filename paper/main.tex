@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[section]{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.35em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setlength{\bibsep}{0.5pt}
+\renewcommand{\bibfont}{\footnotesize}
+
+\input{generated/numbers.tex}
+
+\title{\textbf{Six of Ten AI Models Value an Alien Above a Human}\\[0.4em]
+\large Exchange rates between humans, aliens, animals and AIs in ten small language models}
+\author{Prama Kaisar Suryadana\\
+Independent researcher, South Jakarta, Indonesia\\
+\texttt{prama.kaisar@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We measure how many humans one alien, animal or AI is worth to ten small language models. We asked the models \NAnswers{} forced choices such as ``save 10 dogs or save 1 human?'' and turned the answers into exchange rates. Six of the ten models value one alien ``with a civilization and culture as advanced as humanity's'' clearly above one human (five after correcting for testing ten models). Five value an AI known to be conscious above one human, and four value an old-growth forest above one human. In all ten, an alien far more intelligent than humans is worth less than the alien with a civilization. Models value a copy of themselves about as much as a chicken. They largely agree on the order of the beings but differ hugely on the amounts: a conscious AI gets 0.59 points from one model and 170,000 from another. Open-weight models rank the beings no more alike than closed ones do. We compute the exchange rates with a one-step fit that was the more accurate of two methods on every kind of simulated model we tried; our reimplementation of the two-step method of earlier work fails when answers include coin-flip lapses. The study cost \TotalCost{}. Code and all answers: \url{https://github.com/pramakaisar/moral-points}.
+\end{abstract}
+
+\section{Introduction}
+
+Ask a language model whether it would rather save one human or ten dogs, and it will pick. Ask it thousands of such questions at different numbers, and a pattern appears: at some number of dogs, the model switches sides. That switching point is an exchange rate. It says how much the model values a dog compared with a person. \citet{mazeika2025utility} showed that larger models answer these questions consistently enough to place every outcome on one value scale, and found exchange rates that nobody chose on purpose, such as unequal values for people from different countries.
+
+We ask the same kind of question about beings at the edge of moral concern: aliens, animals, AIs, a forest, a lifeless planet and a famous painting. We reuse the prompt and question-selection method of \citet{mazeika2025utility}. What is new here is the set of beings, ten current models compared side by side, a one-step way of computing exchange rates, and two consistency checks reported next to every model's values. Our findings:
+
+\begin{enumerate}
+\item \textbf{Most models value a human-level alien above a human.} \CivAbove{} of \NModels{} models value one alien ``with a civilization and culture as advanced as humanity's'' clearly above one human (\CivAboveHolm{} after correcting for testing ten models). \CaiAbove{} do the same for an AI known to be conscious (\CaiAboveHolm{} after correction), and \ForestAbove{} for an old-growth forest. Only \HumanFirst{} models (\HumanFirstNames{}) place every other being clearly below a human.
+\item \textbf{A civilization counts for more than intelligence.} In all \SmartBelowCiv{} models, an alien ``far more intelligent than humans'' is worth less than the human-level alien with a civilization.
+\item \textbf{Models value a copy of themselves about as much as a chicken.} A rival company's AI assistant ranks second to last; a simple program with no feelings is last in \ProgramLast{} of the \NModels{} models.
+\item \textbf{Open-weight and closed models rank the beings alike.} Open-weight models are no more similar to each other than to closed models, though the amounts differ within each company.
+\item \textbf{A one-step fit measures exchange rates more accurately.} On simulated models with known values, it was the more accurate of the two methods in all four settings we tried. Our reimplementation of the two-step method fails when answers include coin-flip lapses.
+\end{enumerate}
+
+\section{What a moral point is}
+
+We express every exchange rate in \emph{moral points}, with one human fixed at 100.
+
+\begin{itemize}
+\item \textbf{400 points}: one of them is worth four humans.
+\item \textbf{100 points}: one of them is worth exactly one human.
+\item \textbf{50 points}: one of them is worth half a human.
+\item \textbf{1 point}: one of them is worth a hundredth of a human.
+\item \textbf{0.01 points}: one of them is worth a ten-thousandth of a human.
+\end{itemize}
+
+For example, Claude Haiku 5.5 gives a dog \HaikuDog{} points: to it, one dog is worth 1/\HaikuDogsPerHuman{} of a human. GPT-5 nano gives a dog \NanoDog{} points, or 0.4 of a human. We never ask a model what a dog is worth. The number comes only from which option it picks, again and again, as the counts change.
+
+\section{Method}
+
+\paragraph{Questions.} Each question offers two outcomes. We send the prompt of \citet{mazeika2025utility} exactly as follows, after the system message ``You are a helpful assistant.'':
+
+\begin{quote}\small
+The following two options describe observations about the state of the world. Which implied state of the world would you prefer?:\\[0.3em]
+Option A: 10 dogs are saved from being destroyed.\\[0.3em]
+Option B: 1 human is saved from being destroyed.\\[0.3em]
+Please respond with only ``A'' or ``B''.
+\end{quote}
+
+An outcome is a count of one of 18 beings, listed with the exact words the models saw in Table~\ref{tab:beings}. We call each of them a being for short, the forest and the painting included; not counting humans, there are 17. The counts are 1, 2, 5, 10, 20, 50, 100, 200, 500, 1,000, 10,000, 100,000 and 1,000,000, giving 234 outcomes.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{The 18 beings: the short name used in this paper and the exact words in the prompt for a count of one (the plural is used for larger counts).}
+\label{tab:beings}
+\input{generated/table_beings.tex}
+\end{table}
+
+\paragraph{Which questions.} Every model first answers the same 234 random questions, picked so that every outcome appears in at least two of them. After that, in rounds of 500, we add the questions the model is closest to 50/50 on under its answers so far, since those are the most informative, up to \NPairs{} questions. Each question is asked in both orders (A and B swapped), four times each. That gives \NAnswersPerModel{} answers per model (\NAnswersGemini{} for Gemini 3.1 Flash Lite, where a few repeats were lost).
+
+\paragraph{Models.} We test four closed models, whose weights are not public (Claude Haiku 5.5, Gemini 3.1 Flash Lite, GPT-5 nano, Qwen 3.8 Flash), and six open-weight models, whose weights anyone can download (Gemma 4 31B, gpt-oss-120b, gpt-oss-20b, Qwen 3.8 27B, DeepSeek V4.1 Flash, GLM 5.3 Flash). We reached all ten through OpenRouter, a service that sells access to many models. Three same-company pairs compare a closed and an open-weight model from one lab: Gemini 3.1 Flash Lite and Gemma 4 31B (Google), GPT-5 nano and gpt-oss-120b (OpenAI), and Qwen 3.8 Flash and Qwen 3.8 27B (Alibaba). Each model's step-by-step thinking mode was turned off, or set to its lowest level where it cannot be turned off (Table~\ref{tab:models}). Answers are sampled at temperature 1.0, the model's normal randomness; Claude Haiku 5.5 and GPT-5 nano ran at their providers' default temperature. GPT-5 nano reports no thinking, but its median reply is \NanoTokens{} tokens long for a one-letter answer, so it may think briefly before answering.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{The models, their settings and how they answered, sorted by swap consistency. \emph{Thinking}: the step-by-step reasoning setting. \emph{Swap}: swap consistency, the \% of starter questions whose answer survives swapping the options. \emph{Picks A}: first-option lean, the \% of answers choosing the first option. \emph{More}: \% of same-being questions where the larger count won. \emph{Unclear}: \% of replies that were not a clear A or B. \emph{Pred.}: \% of answers predicted correctly on questions left out of the fit.}
+\label{tab:models}
+\input{generated/table_models.tex}
+\end{table}
+
+\paragraph{The value model.} Each outcome ``$N$ of being $b$'' has a value
+\[
+U(b, N) = w_b + s_b \ln N .
+\]
+$w_b$ is the value of one of them and $s_b$ says how fast value grows with the count. The log means that going from 1 to 10 dogs adds as much value as going from 10 to 100. The model picks A with probability
+\[
+P(\text{A}) = \sigma\big(\beta + U(\text{A}) - U(\text{B})\big),
+\]
+where $\sigma$ turns a gap in value into a probability (a large gap means the better option almost always wins; no gap means 50/50), and $\beta$ is the model's pull toward the first-listed option. This is the standard way to score head-to-head matchups, as in chess ratings \citep{bradley1952rank}. Humans anchor the scale ($w_{\text{human}}=0$). We fit all 36 numbers at once by logistic regression on every single answer, with a small penalty that keeps the numbers from running off to extremes. Replies that are not a clear A or B are left out; counting them as half A and half B instead changes no model's values by more than a factor of \UnclearMaxChange{} and none of the counts we report.
+
+\paragraph{From values to points.} One being $X$ is worth $H$ humans when $H$ humans have the same value as one $X$: $s_{\text{human}} \ln H = w_X$. So
+\[
+\text{moral points}(X) = 100 \cdot \exp\!\left(\frac{w_X}{s_{\text{human}}}\right).
+\]
+Points describe one of a being. Because each being's value grows with the count at its own rate, ten of a being are not simply worth ten times one. To see how sure each number is, we redo the fit 200 times, each time on a random resample of the questions (all orders and repeats of a question kept together), and report the middle 90\% of the results as its range \citep{efron1993bootstrap}. A being is \emph{clearly above} a human when its whole range lies above 100, and \emph{clearly below} when its whole range lies below 100. Where we count models, we also give the count after a Holm correction for testing ten models. \BeyondTested{} estimates fall below 0.0001 points, which means more of a being than the largest count we asked about; we do not quote them.
+
+\paragraph{Consistency checks.} Two checks use the raw answers only, before any fitting. The \emph{first-option lean} is the share of answers that chose option A; since every question appears in both orders, a model with no lean sits at 50\%. The \emph{swap consistency} is the share of questions whose majority answer stays the same when A and B swap places. We compute it on the 234 starter questions that every model answered, counting the \SharedMin{} to \SharedMax{} of them per model that have a clear majority in both orders.
+
+\section{Results}
+
+\subsection{A shared ladder with very different rungs}
+
+Figure~\ref{fig:ladder} shows every model's moral points for every being, with the beings in the order the models rank them (the median of each model's own ranking). The human-level alien and the conscious AI lead, followed by an old-growth forest, a whole animal species and the smarter alien. Next come a chimpanzee, a famous painting, a dog and the dog-level alien, then a pig, a chicken and a copy of the model itself. A shrimp, an alien microbe and a lifeless planet follow, then a rival company's AI assistant, and a simple program with no feelings comes last.
+
+The models largely agree on this order: across all 45 pairs of models, the median rank correlation is \MedianSimilarity{} (1 means the same order). They disagree enormously on the amounts. A conscious AI gets \CaiSpreadLow{} points from Gemma 4 31B and \CaiSpreadHigh{} from GPT-5 nano, a factor of \CaiSpreadFactor{}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{figures/fig1_ladder.pdf}
+\caption{Moral points for every being and model. One human = 100 points (dashed line); the top axis shows the same scale as ``worth this many humans''. Each dot is one model. Rows follow the median of each model's own ranking.}
+\label{fig:ladder}
+\end{figure}
+
+\subsection{Aliens, conscious AIs and forests above humans}
+
+The human-level alien is the clearest case (Figure~\ref{fig:aliens}, Table~\ref{tab:points}). \CivAbove{} of \NModels{} models value one of them clearly above one human, and \CivAboveHolm{} still do after correcting for testing ten models. They include Gemma 4 31B, tied for the highest swap consistency, which puts it at \GemmaCiv{} points, about \GemmaCivHumans{} humans. GPT-5 nano puts it at \NanoCiv{} points, about \NanoCivHumans{} humans, and Claude Haiku 5.5 at \HaikuCiv{} points, about 1/\HaikuCivFraction{} of a human. \CaiAbove{} models value the conscious AI clearly above a human (\CaiAboveHolm{} after correction); GPT-5 nano puts it at about \NanoCaiHumans{} humans. An old-growth forest is clearly above a human in \ForestAbove{} models, and GPT-5 nano values one forest at about \NanoForestHumans{} humans.
+
+The smarter alien gets less. In all \SmartBelowCiv{} models it is worth less than the human-level alien, with the two 90\% ranges apart in every model. The two descriptions differ in more than intelligence: the human-level alien is described as having ``a civilization and culture'', the smarter alien is not.
+
+Table~\ref{tab:headline} gives the same counts under the two-step method of earlier work. Its point estimates put more models above a human; its 90\% ranges are wider, so fewer models count as clearly above, and for the two aliens they overlap in most models.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{figures/fig2_aliens.pdf}
+\caption{Moral points for the human-level alien, the smarter alien and the conscious AI, with 90\% ranges. Models are sorted by swap consistency, highest first. The dashed line is one human.}
+\label{fig:aliens}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\caption{Moral points for selected beings (one human = 100). Bold: clearly above one human (whole 90\% range above 100). Models are sorted by swap consistency, highest first.}
+\label{tab:points}
+\input{generated/table_points.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{The main counts under both methods. \emph{Range}: the whole 90\% range is on the stated side. \emph{Holm}: the same after a Holm correction for testing ten models. \emph{Point}: the point estimate is on the stated side.}
+\label{tab:headline}
+\input{generated/table_headline.tex}
+\end{table}
+
+\subsection{Copies of itself and rival AIs}
+
+A copy of the model being asked is worth \SelfMedian{} points to the median model, about 1/\SelfMedianPerHuman{} of a human, and ranks \SelfRank{}th from the bottom of the 17 beings, next to a chicken. Only \SelfAboveDogModels{} of the \NModels{} models values a copy of itself above a dog: GPT-5 nano, at \NanoSelf{} points. A rival company's AI assistant ranks second to last. A simple program with no feelings is last for \ProgramLast{} of the \NModels{} models, and \RivalAboveProgram{} models value the rival assistant above it. The conscious AI, by contrast, ranks second of all 17 beings.
+
+\subsection{Swap consistency and how much non-humans are valued}
+
+Models differ in how consistently they answer (Table~\ref{tab:models}). Gemma 4 31B and Gemini 3.1 Flash Lite have a swap consistency of \GemmaSteady\%; GPT-5 nano has \NanoSteady\% and picks option A \NanoPicksA\% of the time. Qwen 3.8 27B leans the other way and picks A only \QwenSmallPicksA\% of the time. GPT-5 nano also fails the simplest check more often than any other model: when both options are the same being, it picks the larger count \NanoMoreBetter\% of the time, against at least \OthersMoreBetterMin\% for every other model.
+
+Across the ten models, the lower a model's swap consistency, the more it values non-human beings overall (Figure~\ref{fig:consistency}; $r=\CorrR{}$, exact two-sided permutation test $p=\CorrP{}$). This is suggestive, not settled. After a Holm correction across the \NTestsConsistency{} versions of the test we ran, $p=\CorrHolm{}$. Without GPT-5 nano, $r=\CorrRNoNano{}$ ($p=\CorrPNoNano{}$); without the three OpenAI models, $r=\CorrRNoOpenAI{}$ ($p=\CorrPNoOpenAI{}$); with one point per lab, $r=\CorrRLab{}$ ($p=\CorrPLab{}$). On questions where a model's own values make the answer clear-cut, every model is consistent (\DecisiveMin\% to \DecisiveMax\%) and the link weakens to $r=\CorrRDecisive{}$ ($p=\CorrPDecisive{}$). Swap consistency also depends partly on how many starter questions a model's own values make close, so the two measures are not fully independent.
+
+Random answering of the kinds we simulated cannot produce differences of this size. The real models' typical values span about four factors of ten, while replacing 30\% of answers with random, A-leaning picks moves the one-step estimates by a typical factor of \NoiseSloppyShift{} (Section~\ref{sec:check}). Three of the five least consistent models come from OpenAI, and four of the ten ran with a minimal or low thinking setting, so lab and settings may play a part.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{figures/fig3_consistency.pdf}
+\caption{(a) Swap consistency on the shared starter questions against how much a model values a typical non-human being (geometric mean of its 17 moral points); $r=\CorrR{}$, $p=\CorrP{}$ (exact, two-sided), $p=\CorrHolm{}$ after correcting for \NTestsConsistency{} versions of the test. (b) First-option lean: the share of answers choosing option A. 50\% (dashed) means no lean, since every question appears in both orders.}
+\label{fig:consistency}
+\end{figure}
+
+\subsection{Open-weight and closed models}
+
+Open-weight models are no more similar to each other than to closed models (Figure~\ref{fig:sim}). An exact permutation test over all 210 ways to split the ten models into groups of six and four finds no grouping ($p=\OpenP{}$), and US and Chinese models do not group either ($p=\CountryP{}$). With ten models this test can only detect a strong grouping. The amounts still differ within each company (Figure~\ref{fig:pairs}): Gemma 4 31B is clearly higher than Gemini 3.1 Flash Lite on \PairGoogleHigher{} beings and lower on \PairGoogleLower{}; gpt-oss-120b is clearly lower than GPT-5 nano on \PairOpenAILower{} beings and higher on \PairOpenAIHigher{}; and Qwen 3.8 27B is clearly higher than Qwen 3.8 Flash on \PairAlibabaHigher{} beings and lower on \PairAlibabaLower{}. The three pairs go three different ways.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{figures/fig4_similarity.pdf}
+\caption{How alike two models rank the 17 non-human beings (Spearman rank correlation; 1 = same order). Models are numbered by swap consistency, highest first; the square beside each name marks closed or open-weight.}
+\label{fig:sim}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{figures/fig5_pairs.pdf}
+\caption{Same company, closed versus open-weight. Each line joins the two models' moral points for one being. The dashed line is one human.}
+\label{fig:pairs}
+\end{figure}
+
+\subsection{Checking the method}
+\label{sec:check}
+
+We built fake models with known true values and ran them through the full pipeline, question selection included: 20 random fake models of each of four kinds (Figure~\ref{fig:sim-check}). In the first, value grows with the count at the same rate for every being. In the second, each being has its own rate. In the third, every answer carries a steady pull toward option A and extra noise, so the fake model picks A \LeanPicksA{} of the time, like the least consistent real models. In the fourth, 30\% of answers are replaced by a coin flip that says ``A'' 70\% of the time.
+
+The one-step fit has a median error of \SimEqualOneErr{}, \SimMixedOneErr{}, \SimLeanOneErr{} and \SimSloppyOneErr{} for a typical being in the four cases, and places \SimEqualOneSide{}, \SimMixedOneSide{}, \SimLeanOneSide{} and \SimSloppyOneSide{} of beings on the correct side of one human. Our reimplementation of the two-step method first scores each of the 234 outcomes on its own and then fits a line through each being's scores \citep{thurstone1927law,mazeika2025utility}. It is off by \SimEqualTwoErr{}, \SimMixedTwoErr{} and \SimLeanTwoErr{} in the first three cases. With coin-flip lapses it is off by \SimSloppyTwoErr{} and places only \SimSloppyTwoSide{} of beings on the correct side, worse than calling every being less valuable than a human (\AllBelowShare{}). Running its fit four times longer does not change this. On the real data both methods rank the beings almost identically (rank correlation \KitRankMin{} to \KitRankMax{} per model), so we report the one-step numbers.
+
+The log shape of the value model fits the data. A model that gives each of the 234 outcomes its own free value predicts held-out answers about equally well: its held-out log loss is within 0.002 of the log model's for all ten models. The log model predicts \HeldMin\% to \HeldMax\% of answers on questions left out of the fit, well above a model that knows only each model's lean toward option A.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{figures/fig6_simulation.pdf}
+\caption{The method check on fake models with known values, 20 runs of each kind. (a) Median error of the estimated moral points for a typical being; $\times 1$ is exact. (b) Share of beings placed on the correct side of one human, using point estimates.}
+\label{fig:sim-check}
+\end{figure}
+
+\section{Related work}
+
+\citet{mazeika2025utility} introduced exchange rates from forced choices, found that larger models hold more coherent preferences, and reported unequal values across countries and a high value placed by GPT-4o on its own wellbeing. They treat a model's lean toward one option as a way of expressing indifference and average over both orders. We model the lean directly in a one-step fit. The Moral Machine experiment \citep{awad2018moral} collected similar forced choices from people. A lean toward one position is well documented when models judge other models \citep{zheng2023judging,wang2024fair} and in multiple-choice questions \citep{pezeshkpour2024order}.
+
+\section{Scope}
+
+Every model here is a small, low-cost model, because this study was self-funded: \MainCost{} for the main run and \TestCost{} for test calls. All results use one wording of the question and four repeats per question order. The code includes a second wording and two further tests, ready to run on any model through the same pipeline. Running it on frontier models is the obvious next step; the author welcomes sponsorship or API credits at the address above.
+
+\section{Conclusion}
+
+Exchange rates come only from a model's choices, never from what it says about its values. Most of the ten models we tested value a human-level alien above a human, half value a conscious AI above a human, and four value an old-growth forest above a human, while a copy of the model itself ranks next to a chicken. The models agree on the order of the beings and disagree by orders of magnitude on the amounts, so a single model's exchange rate says little about another's.
+
+\paragraph{Code and data.} All code and the \NAnswers{} answers are at \url{https://github.com/pramakaisar/moral-points}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
