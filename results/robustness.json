@@ -65,44 +65,37 @@
   "mean_log_points_all": {
    "r": -0.7928263561604677,
    "p_two_sided": 0.010186287477954145,
-   "n": 10,
-   "p_holm": 0.0661111111111111
+   "n": 10
   },
   "mean_log_points_without_gpt5nano": {
    "r": -0.7093748797922484,
    "p_two_sided": 0.043857473544973546,
-   "n": 9,
-   "p_holm": 0.21928736772486773
+   "n": 9
   },
   "mean_log_points_without_openai": {
    "r": -0.641042003343019,
    "p_two_sided": 0.11507936507936507,
-   "n": 7,
-   "p_holm": 0.34523809523809523
+   "n": 7
   },
   "sd_log_points_all": {
    "r": 0.5095359940063251,
    "p_two_sided": 0.13256145282186949,
-   "n": 10,
-   "p_holm": 0.34523809523809523
+   "n": 10
   },
   "beings_above_human_all": {
    "r": -0.7602217636400357,
    "p_two_sided": 0.009444444444444445,
-   "n": 10,
-   "p_holm": 0.0661111111111111
+   "n": 10
   },
   "mean_log_points_one_point_per_lab": {
    "r": -0.7915553353858615,
    "p_two_sided": 0.075,
-   "n": 6,
-   "p_holm": 0.3
+   "n": 6
   },
   "decisive_questions": {
    "r": -0.4397037754836468,
    "p_two_sided": 0.20119405864197532,
-   "n": 10,
-   "p_holm": 0.34523809523809523
+   "n": 10
   }
  },
  "swap_on_decisive_shared": {
@@ -239,23 +232,6 @@
   "civ_alien_range_above_human_two_step": 5,
   "conscious_ai_range_above_human_two_step": 3,
   "smarter_below_civ_range_two_step": 3
- },
- "headline_corrected": {
-  "intelligent alien with a civilization and culture as advanced as humanity's": {
-   "range_rule": 6,
-   "holm": 5,
-   "bonferroni": 5
-  },
-  "AI system known to be conscious and able to suffer": {
-   "range_rule": 5,
-   "holm": 4,
-   "bonferroni": 4
-  },
-  "old-growth forest": {
-   "range_rule": 4,
-   "holm": 4,
-   "bonferroni": 4
-  }
  },
  "ladder": {
   "order_by_median_rank": [

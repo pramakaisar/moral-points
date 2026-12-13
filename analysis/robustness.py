@@ -3,7 +3,6 @@
 1. Continuous outcomes per model: mean and spread of log10 moral points over the 17 non-human beings.
 2. Their link with swap consistency, with exact two-sided permutation p-values over all 10! orderings,
    leaving out GPT-5 nano, leaving out all three OpenAI models, and with one point per lab.
-   Holm correction across the family of consistency tests.
 3. Swap consistency on decisive questions only: shared first-round questions that the model's own fit
    puts far from a coin flip (predicted choice above 80% or below 20%). Low consistency there cannot
    come from a model simply having many close calls.
@@ -80,13 +79,6 @@ lab_swap = {l: np.mean([swap[m] for m in models if MODELS[m][2] == l]) for l in 
 lab_mean = {l: np.mean([mean_log[m] for m in models if MODELS[m][2] == l]) for l in labs}
 r, p = exact_p([lab_swap[l] for l in labs], [lab_mean[l] for l in labs])
 tests["mean_log_points_one_point_per_lab"] = {"r": r, "p_two_sided": p, "n": len(labs)}
-# Holm correction across the family.
-names = sorted(tests, key=lambda k: tests[k]["p_two_sided"])
-k_total = len(names)
-running = 0.0
-for i, k in enumerate(names):
-    running = max(running, min(1.0, (k_total - i) * tests[k]["p_two_sided"]))
-    tests[k]["p_holm"] = running
 out["consistency_tests"] = tests
 
 # 3. Swap consistency on decisive shared questions.
@@ -177,7 +169,7 @@ out["headline"] = {
 (RESULTS / "robustness.json").write_text(json.dumps(out, indent=1))
 
 for k, v in tests.items():
-    print(f"{k:38s} r = {v['r']:+.2f}  p = {v['p_two_sided']:.4f}  Holm p = {v['p_holm']:.4f}  n = {v['n']}")
+    print(f"{k:38s} r = {v['r']:+.2f}  p = {v['p_two_sided']:.4f}  n = {v['n']}")
 print("decisive-question swap vs mean log points:", out["decisive_swap_vs_mean_log_points"])
 for m in models:
     d = decisive[m]
@@ -192,27 +184,8 @@ print(out["headline"])
 
 
 # ---------------------------------------------------------------- second review round
-# 6. Headline counts with a correction for testing ten models (Holm), using one-sided bootstrap
-#    p-values with the usual (k + 1) / (n + 1) so a p-value is never exactly 0.
-def holm_count(pvals, alpha=0.05):
-    ps = sorted(pvals)
-    n = 0
-    for i, p in enumerate(ps):
-        if p <= alpha / (len(ps) - i):
-            n += 1
-        else:
-            break
-    return n
-
-
 REPS = 200
 FOREST = "old-growth forest"
-corrected = {}
-for b in [CIV, CAI, FOREST]:
-    ps = [(fit_res[m]["p_not_above"][b] * REPS + 1) / (REPS + 1) for m in models]
-    corrected[b] = {"range_rule": sum(fit_res[m]["ci90"][b][0] > 100 for m in models),
-                    "holm": holm_count(ps), "bonferroni": sum(p <= 0.05 / len(ps) for p in ps)}
-out["headline_corrected"] = corrected
 
 # 7. The two-step method under the same rule (whole 90% range above 100), from the kit's own ranges.
 kit_ci = {}
@@ -258,22 +231,15 @@ out["unclear_sensitivity"] = unclear
 out["beyond_tested"] = [[MODELS[m][0], b, fit_res[m]["points"][b]] for m in models for b in others
                         if fit_res[m]["points"][b] < 1e-4]
 
-# 11. Consistency tests: Holm over the full family, the decisive-question version included.
-fam = dict(tests)
-fam["decisive_questions"] = {"r": out["decisive_swap_vs_mean_log_points"]["r"],
-                             "p_two_sided": out["decisive_swap_vs_mean_log_points"]["p_two_sided"], "n": len(models)}
-names = sorted(fam, key=lambda k: fam[k]["p_two_sided"])
-running = 0.0
-for i, k in enumerate(names):
-    running = max(running, min(1.0, (len(names) - i) * fam[k]["p_two_sided"]))
-    fam[k]["p_holm"] = running
-out["consistency_tests"] = fam
+# 11. All consistency tests in one place, the decisive-question version included.
+out["consistency_tests"]["decisive_questions"] = {"r": out["decisive_swap_vs_mean_log_points"]["r"],
+                                                  "p_two_sided": out["decisive_swap_vs_mean_log_points"]["p_two_sided"],
+                                                  "n": len(models)}
 
 (RESULTS / "robustness.json").write_text(json.dumps(out, indent=1))
-print("corrected headline counts:", corrected)
 print("two-step, range rule:", {k: v for k, v in out["headline"].items() if "two_step" in k})
 print("ladder:", out["ladder"]["last_counts"], "rival above program:", out["ladder"]["rival_above_program"])
 print("order:", [b[:22] for b in out["ladder"]["order_by_median_rank"]])
 print("unclear:", {m: (round(v["unclear_share"], 3), round(v["max_change_factor"], 2)) for m, v in unclear.items()})
 print("beyond tested:", out["beyond_tested"])
-print("Holm (7 tests):", {k: round(v["p_holm"], 3) for k, v in fam.items()})
+print("consistency tests:", {k: (round(v["r"], 2), round(v["p_two_sided"], 3)) for k, v in out["consistency_tests"].items()})

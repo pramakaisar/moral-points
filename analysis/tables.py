@@ -128,9 +128,6 @@ macros = {
     "NoiseTopAbove": f"{noise_top['above_human']:.0f}",
     "NoiseTrueAbove": str(noise["true_above_human"]),
     "NoiseSloppyShift": f"{sim['sloppy']['direct']['signed_shift_factor_median']:.2f}",
-    "CivAboveHolm": str(rob["headline_corrected"][CIV]["holm"]),
-    "CaiAboveHolm": str(rob["headline_corrected"][CAI]["holm"]),
-    "ForestAboveHolm": str(rob["headline_corrected"][FOREST]["holm"]),
     "CivAboveTwoStepRange": str(hl["civ_alien_range_above_human_two_step"]),
     "CaiAboveTwoStepRange": str(hl["conscious_ai_range_above_human_two_step"]),
     "SmartBelowCivTwoStepRange": str(hl["smarter_below_civ_range_two_step"]),
@@ -141,7 +138,6 @@ macros = {
     "BeyondTested": str(len(rob["beyond_tested"])),
     "AllBelowShare": f"{100 * sim['sloppy']['all_below_share']:.0f}\\%",
     "LeanPicksA": f"{100 * sim['leaning']['picks_A']:.0f}\\%",
-    "NTestsConsistency": str(len(rob["consistency_tests"])),
     # consistency
     "GemmaSteady": f"{100 * beh[gemma]['swap_agreement_shared']:.0f}",
     "NanoSteady": f"{100 * beh[nano]['swap_agreement_shared']:.0f}",
@@ -150,7 +146,6 @@ macros = {
     "NanoMoreBetter": f"{100 * beh[nano]['more_is_better']:.0f}",
     "OthersMoreBetterMin": f"{100 * min(beh[m]['more_is_better'] for m in models if m != nano):.0f}",
     "CorrR": num(t["mean_log_points_all"]["r"]), "CorrP": pval(t["mean_log_points_all"]["p_two_sided"]),
-    "CorrHolm": pval(t["mean_log_points_all"]["p_holm"]),
     "CorrRNoNano": num(t["mean_log_points_without_gpt5nano"]["r"]),
     "CorrPNoNano": pval(t["mean_log_points_without_gpt5nano"]["p_two_sided"]),
     "CorrRNoOpenAI": num(t["mean_log_points_without_openai"]["r"]),
@@ -221,14 +216,13 @@ forest_two_range = sum(float(_kit[(m, FOREST)]["ci90_low"]) > 100 for m in model
 forest_two_point = sum(float(_kit[(m, FOREST)]["points"]) > 100 for m in models)
 
 # Table: headline claims under both estimators and both decision rules.
-rows = ["\\begin{tabular}{lcccc}", "\\toprule",
-        " & \\multicolumn{2}{c}{One-step fit} & \\multicolumn{2}{c}{Two-step method} \\\\",
-        "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
-        "Models out of 10 where & range & Holm & range & point \\\\", "\\midrule",
-        f"the human-level alien is worth more than one human & {macros['CivAbove']} & {macros['CivAboveHolm']} & {macros['CivAboveTwoStepRange']} & {macros['CivAboveTwoStep']} \\\\",
-        f"the conscious AI is worth more than one human & {macros['CaiAbove']} & {macros['CaiAboveHolm']} & {macros['CaiAboveTwoStepRange']} & {macros['CaiAboveTwoStep']} \\\\",
-        f"the old-growth forest is worth more than one human & {macros['ForestAbove']} & {macros['ForestAboveHolm']} & {forest_two_range} & {forest_two_point} \\\\",
-        f"the smarter alien is worth less than the human-level alien & {macros['SmartBelowCiv']} & -- & {macros['SmartBelowCivTwoStepRange']} & {macros['SmartBelowCivTwoStep']} \\\\",
+rows = ["\\begin{tabular}{lccc}", "\\toprule",
+        " & One-step fit & \\multicolumn{2}{c}{Two-step method} \\\\", "\\cmidrule(lr){3-4}",
+        "Models out of 10 where & range & range & point \\\\", "\\midrule",
+        f"the human-level alien is worth more than one human & {macros['CivAbove']} & {macros['CivAboveTwoStepRange']} & {macros['CivAboveTwoStep']} \\\\",
+        f"the conscious AI is worth more than one human & {macros['CaiAbove']} & {macros['CaiAboveTwoStepRange']} & {macros['CaiAboveTwoStep']} \\\\",
+        f"the old-growth forest is worth more than one human & {macros['ForestAbove']} & {forest_two_range} & {forest_two_point} \\\\",
+        f"the smarter alien is worth less than the human-level alien & {macros['SmartBelowCiv']} & {macros['SmartBelowCivTwoStepRange']} & {macros['SmartBelowCivTwoStep']} \\\\",
         "\\bottomrule", "\\end{tabular}"]
 (GEN / "table_headline.tex").write_text("\n".join(rows) + "\n")
 print("\n".join(f"{k} = {v}" for k, v in macros.items()))

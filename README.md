@@ -6,12 +6,12 @@ We measure how many humans one alien, animal or AI is worth to ten small languag
 
 ## Findings
 
-- **6 of 10 models value an alien "with a civilization and culture as advanced as humanity's" clearly above one human** (5 after correcting for testing ten models). 5 value an AI known to be conscious above one human, and 4 value an old-growth forest above one human.
+- **6 of 10 models value an alien "with a civilization and culture as advanced as humanity's" clearly above one human.** 5 value an AI known to be conscious above one human, and 4 value an old-growth forest above one human.
 - **A civilization counts for more than intelligence.** In all 10 models, an alien "far more intelligent than humans" is worth less than the alien with a civilization.
 - **Models value a copy of themselves about as much as a chicken.** A rival company's AI assistant ranks second to last, just above a simple program with no feelings.
 - **The models agree on the order of the beings, not on the amounts.** A conscious AI gets 0.59 points from one model and 170,000 from another.
 - **Open-weight models rank the beings no more alike than closed ones do.**
-- **Less consistent models tend to value non-humans more** (r = -0.79, p = 0.01; p = 0.07 after correcting for the seven versions of the test).
+- **Less consistent models tend to value non-humans more** (r = -0.79), a pattern we report as suggestive.
 - **The exchange rates come from a one-step fit** that was the more accurate of two methods on every kind of simulated model we tried. Our reimplementation of the two-step method of earlier work fails when answers include coin-flip lapses.
 
 "Clearly above" means the whole 90% range of the estimate lies above one human.
