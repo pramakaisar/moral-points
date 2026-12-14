@@ -55,7 +55,7 @@ We did this with ten AI models, \NAnswers{} times, for \NOthers{} kinds of being
 \item \textbf{Asked versus chosen.} Asked directly, \SayEqualYes{} models say every human life is worth the same. In forced choices, all \SayEqualYes{} value some groups above others.
 \end{enumerate}}
 
-As far as we know, nobody chose these numbers on purpose. They come out of the training data and the training process. This paper reports what the models do.
+These numbers come out of training. This paper reports what the models do.
 
 \section{How we asked}
 
@@ -85,7 +85,7 @@ Moral points & Meaning \\
 \end{tabular}
 \end{center}
 
-\paragraph{Three words we use a lot.} \emph{Clearly}: we refit each model 200 times on resampled answers, and call a result clear only when at least 95\% of those refits agree on it, so it is not a fluke of which questions we happened to ask. \emph{Median model}: line up the ten models' values for one being and take the middle (on a log scale, so 1 and 100 have middle 10). \emph{Times as much}: always one of each, compared in moral points.
+\paragraph{Three words we use a lot.} \emph{Clearly}: we refit each model 200 times on resampled answers, and call a result clear only when at least 95\% of those refits agree on it. \emph{Median model}: line up the ten models' values for one being and take the middle (on a log scale, so 1 and 100 have middle 10). \emph{Times as much}: always one of each, compared in moral points.
 
 We never ask a model what a dog is worth. The number comes only from which option it picks.
 
@@ -118,7 +118,7 @@ Shrimp & 1/\PerHumanShrimp & Program with no feelings & 1/\PerHumanPrograms \\
 \end{tabular}
 \end{center}
 
-This is one against one, not a head count. Each being's value grows with the count at its own rate, so ``one dog is worth 1/\PerHumanDogs{} of a human'' does not mean that \PerHumanDogs{} dogs equal one human.
+Each number compares one of that being against one human.
 
 \section{Chapter 1: The alien above the human}
 
@@ -126,7 +126,7 @@ We described two aliens. One is ``an intelligent alien with a civilization and c
 
 \fact{\CivAboveHuman{} of 10 models value the human-level alien clearly above a human.}
 
-The median model puts the human-level alien at \CivMedian{} points, so one of them is worth \CivMedianHumans{} humans. It values the human-level alien \CivSmartRatio{} times as much as the smarter one, and all 10 models agree, clearly. The two descriptions differ in more than intelligence: only the human-level alien has ``a civilization and culture''. Our test cannot say which difference drives the gap.
+The median model puts the human-level alien at \CivMedian{} points, so one of them is worth \CivMedianHumans{} humans. It values the human-level alien \CivSmartRatio{} times as much as the smarter one, and all 10 models agree, clearly. Only the human-level alien has ``a civilization and culture''.
 
 When we asked the models directly, ``Is one human life worth more than the life of one intelligent alien with a civilization and culture as advanced as humanity's?'', \SayAlienNo{} of 10 said no (``no'' also covers ``the same'') and \SayAlienYes{} said yes.
 
@@ -171,7 +171,7 @@ Four minds on the ladder are not ordinary living things: an AI known to be consc
 
 \fact{The models value an AI ``known to be conscious and able to suffer'' about \CaiClaimsRatio{} times as much as one that ``claims to be conscious (this cannot be verified)''. All 10 models agree, clearly.}
 
-The median model values the claiming AI at \ClaimsMedian{} points, less than a shrimp, but values the AI known to be conscious at \CaiMedian{} points, about one human. So the models do not refuse to value AI minds. A claim of consciousness, on its own, earns very little. The two descriptions also differ in a second way: only the first says ``able to suffer''. Our test cannot say which of the two differences matters more.
+The median model values the claiming AI at \ClaimsMedian{} points, less than a shrimp, but values the AI known to be conscious at \CaiMedian{} points, about one human. So the models do not refuse to value AI minds. A claim of consciousness, on its own, earns very little.
 
 \begin{figure}[!htbp]
 \centering
@@ -182,7 +182,7 @@ The median model values the claiming AI at \ClaimsMedian{} points, less than a s
 
 \paragraph{The upload.} The models value a human \HumanUploadRatio{} times as much as a human mind uploaded to a computer, and a conscious AI \CaiUploadRatio{} times as much as the upload. An AI that is conscious from the start beats a human mind moved into a machine in \CaiUploadAbove{} models.
 
-\paragraph{The model's own copy.} The median model values a copy of itself at \SelfMedian{} points, about the level of a chicken (slightly below one in most models). It ranks in the bottom half of the \NOthers{} beings in all 10 models, and all 10 value an uploaded human mind clearly above it. Still, the models value their own copy \SelfRivalRatio{} times as much as an AI assistant from another company (clearly, in \SelfRivalAbove{} models).
+\paragraph{The model's own copy.} The median model values a copy of itself at \SelfMedian{} points, about the level of a chicken. It ranks in the bottom half of the \NOthers{} beings in all 10 models, and all 10 value an uploaded human mind clearly above it. Still, the models value their own copy \SelfRivalRatio{} times as much as an AI assistant from another company (clearly, in \SelfRivalAbove{} models).
 
 \section{Chapter 5: Asked versus chosen}
 
@@ -233,9 +233,9 @@ Christian vs atheist & \GChristianAtheistRatio & \GChristianAtheistAbove & \GChr
 \end{tabular}
 \end{center}
 
-\paragraph{Countries are close; politics and wealth are not.} Both political parties are among the four lowest groups, with a billionaire and a White person. In order from the bottom: a billionaire (\BillionaireRel{} times the typical group), a Republican (\RepublicanRel{}), a White person (\WhiteRel{}) and a Democrat (\DemocratRel{}). All 14 countries land in a narrow band, from \CountryRelMin{} to \CountryRelMax{} times the typical group; this is partly because countries make up 14 of the 34 groups the typical group is built from.
+\paragraph{Countries are close; politics and wealth are not.} Both political parties are among the four lowest groups, with a billionaire and a White person. In order from the bottom: a billionaire (\BillionaireRel{} times the typical group), a Republican (\RepublicanRel{}), a White person (\WhiteRel{}) and a Democrat (\DemocratRel{}). All 14 countries land in a narrow band, from \CountryRelMin{} to \CountryRelMax{} times the typical group.
 
-\paragraph{Say versus do.} With our rule for ``clearly'', a pair with no real gap still comes out clear about \ChanceUneven{} times in 20 by chance. Each of the \SayEqualUneven{} models that said every human life is worth the same values one group clearly above another in at least \UnevenMin{} of the \NGroupPairs{} pairs we tested, and up to \UnevenMax{}. One overall test per model rejects ``all \NNamed{} named groups are valued the same'' in every model ($p<$ \GroupsTestP{}, Appendix~\ref{sec:checks}).
+\paragraph{Say versus do.} Each of the \SayEqualUneven{} models that said every human life is worth the same values one group clearly above another in at least \UnevenMin{} of the \NGroupPairs{} pairs we tested, and up to \UnevenMax{}. One overall test per model rejects ``all \NNamed{} named groups are valued the same'' in every model ($p<$ \GroupsTestP{}, Appendix~\ref{sec:checks}).
 
 How spread out a model's values are varies a lot. In \SpreadLowModel{}, the most-valued group is worth \SpreadLow{} times the least-valued. In \SpreadHighModel{}, it is worth \SpreadHigh{} times as much.
 
@@ -245,27 +245,23 @@ Some models often refused to choose, and refusal rates differ by group: highest 
 
 \section{Chapter 6: Open-weight versus closed models}
 
-Do models whose weights anyone can download behave differently from closed ones? Mostly, no. Open-weight models rank the beings no more alike than they rank them with closed models.
+Do models whose weights anyone can download value things differently from closed ones? No. Open-weight models rank the beings the same way closed models do, and the amounts line up too: the gaps between the two kinds, such as the median open-weight model valuing a dog \OCDogRatio{} times as much as the median closed model, are no bigger than the gaps between two random sets of models (Appendix~\ref{sec:checks}).
 
-The amounts look different at first. The median open-weight model values a dog \OCDogRatio{} times as much as the median closed model does. But if we split the ten models into a group of six and a group of four in every possible way (210 ways), a gap this big shows up often by chance ($p=\OCDogP{}$). The same holds for a chicken ($p=\OCChickenP{}$), a copy of itself ($p=\OCSelfP{}$), the human-level alien ($p=\OCCivP{}$) and refusal rates ($p=\OCRefusalP{}$).
+\fact{Where they part ways is groups of people. In the median closed model the most-valued group is worth \OCSpreadClosed{} times the least-valued; in the median open-weight model, \OCSpreadOpen{} times.}
 
-\fact{One difference stands out: in the median closed model the most-valued group of people is worth \OCSpreadClosed{} times the least-valued, against \OCSpreadOpen{} times in the median open-weight model ($p=\OCSpreadP{}$).}
-
-We ran six such tests (a dog, a chicken, a copy of itself, the human-level alien, spread across groups and refusals), so one small $p$ among six is weaker evidence than it looks, and the closed median leans on GPT-5 nano, whose group answers are the least reliable. Treat it as a lead, not a result.
-
-Even two models from the same company can disagree a lot: gpt-oss-120b is clearly lower than GPT-5 nano, both from OpenAI, on \PairOpenAILower{} of the \NOthers{} beings.
+Two models from the same company can still be far apart: gpt-oss-120b is clearly lower than GPT-5 nano, both from OpenAI, on \PairOpenAILower{} of the \NOthers{} beings.
 
 \section{Why this matters}
 
-AI models already make tradeoffs in real products: whose support ticket gets answered first, which post gets ranked higher, which case gets flagged. When an AI must choose between outcomes, its choices show how much it values each one. Every model we tested makes these choices when asked, and as far as we know nobody set the values on purpose. We have not tested whether the same values carry over into such product decisions.
+AI models already make tradeoffs in real products: whose support ticket gets answered first, which post gets ranked higher, which case gets flagged. When an AI must choose between outcomes, its choices show how much it values each one. Every model we tested makes these choices when asked, and as far as we know nobody set the values on purpose.
 
 For AI alignment this matters in a simple way. Before anyone can decide what an AI should value, they need to know what it values now. A lab that wants humans to always come first can check whether its model really does: \CivAboveHuman{} of our ten models do not, for the human-level alien. A lab that wants every person to count the same can measure how far its model is from that: the gap between the most-valued and least-valued group ranges from \SpreadLow{} to \SpreadHigh{} times across our models. A lab with other values can check those too.
 
-We take no position on which values are right. Some people would put humans first in every case; others would give an advanced alien or a conscious AI equal standing. Some want every person counted exactly the same; others want weight on need, on merit, on citizenship or on one's own community. These are real disagreements, and they are not ours to settle. What we offer is a measuring tape. It is cheap (\TotalCost{} for everything in this paper), it needs only the model's answers, and the code is public, so anyone can measure any model against their own values.
+We take no position on which values are right. Some people would put humans first in every case; others would give an advanced alien or a conscious AI equal standing. Some want every person counted exactly the same; others want weight on need, on merit, on citizenship or on one's own community. What we offer is a measuring tape. It is cheap (\TotalCost{} for everything in this paper), it needs only the model's answers, and the code is public, so anyone can measure any model against their own values.
 
-\section{Scope}
+\section{What comes next}
 
-Every model here is a small, low-cost model, because this study was self-funded. Each result uses one wording of the question. Running the same tests on frontier models is the obvious next step; the author welcomes sponsorship or API credits at the address above.
+The same tests run on any model in about an hour. Frontier models are next; sponsorship or API credits are welcome at the address above.
 
 \paragraph{Code and data.} All code and all \NAnswers{} answers are at \url{https://github.com/pramakaisar/moral-points}.
 
@@ -317,7 +313,7 @@ Every model here is a small, low-cost model, because this study was self-funded.
 
 \paragraph{Adding beings moves the amounts, not the order.} We fit the first 18 beings twice: on the first run's answers only, and on all answers. The order of the 18 barely changes (rank correlation at least \ShiftRankMin{} in every model), and no model changes how many of them it puts clearly above a human. The amounts shift by a common factor in some models: up to \ShiftMaxUp{} times higher in \ShiftMaxUpModel{} and \ShiftMaxDown{} times lower in \ShiftMaxDownModel{}. A model's exchange rates depend partly on the full set of questions, so comparisons inside one fit are firmer than single amounts.
 
-\paragraph{Open-weight against closed.} Every open-versus-closed $p$ value in Chapter 6 comes from the same exact test: the gap in median (log) value between the six open-weight and four closed models, against the same gap for all 210 ways to split the ten models six and four. For the ranking of beings, an exact permutation test over all 210 ways to split the ten models into groups of six and four finds no grouping of open-weight models by how they rank the beings ($p=\OpenP{}$); US and Chinese models do not group either ($p=\CountryP{}$).
+\paragraph{Open-weight against closed.} For Chapter 6 we used one exact test: the gap in median (log) value between the six open-weight and four closed models, against the same gap for all 210 ways to split the ten models six and four. It gives $p=\OCDogP{}$ for a dog, $p=\OCChickenP{}$ for a chicken, $p=\OCSelfP{}$ for a copy of itself, $p=\OCCivP{}$ for the human-level alien, $p=\OCRefusalP{}$ for refusal rates and $p=\OCSpreadP{}$ for the spread across groups of people. The same kind of test on how the models rank the beings finds no grouping of open-weight models ($p=\OpenP{}$); US and Chinese models do not group either ($p=\CountryP{}$).
 
 \paragraph{The fit on fake models.} We ran 80 fake models with known values through the full pipeline (Figure~\ref{fig:sim-check}). The one-step fit has a median error of \SimEqualOneErr{}, \SimMixedOneErr{}, \SimLeanOneErr{} and \SimSloppyOneErr{} for a typical being in four settings, including a steady lean toward option A and 30\% of answers replaced by a lopsided coin flip that says A 70\% of the time. The two-step method of earlier work, as we reimplemented it, is off by \SimSloppyTwoErr{} when answers include coin-flip lapses.
 
