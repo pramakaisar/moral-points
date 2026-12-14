@@ -1,47 +1,35 @@
 {
  "open_vs_closed": {
-  "difference": 0.004712301587301515,
-  "p": 0.3238095238095238,
+  "difference": -0.0003072196620582668,
+  "p": 0.48095238095238096,
   "relabelings": 210
  },
  "openai_family": {
-  "difference": 0.08975256769374418,
-  "p": 0.08333333333333333,
+  "difference": 0.04587107367974985,
+  "p": 0.225,
   "relabelings": 120
  },
  "us_vs_china": {
-  "difference": -0.012794701213818871,
-  "p": 0.6761904761904762,
+  "difference": 0.0015599343185550563,
+  "p": 0.43333333333333335,
   "relabelings": 210
  },
- "median_similarity": 0.8823529411764707,
- "kit_vs_direct_rank_agreement": {
-  "claude-haiku-5.5": 0.9754901960784315,
-  "gemini-3.1-flash-lite": 0.9583333333333335,
-  "gpt-5-nano": 0.9754901960784315,
-  "qwen3.8-flash": 0.9779411764705883,
-  "gemma-4-31b": 0.9411764705882353,
-  "gpt-oss-120b": 0.948529411764706,
-  "gpt-oss-20b": 0.965686274509804,
-  "qwen3.8-27b": 0.9362745098039217,
-  "deepseek-v4.1-flash": 0.9632352941176472,
-  "glm-5.3-flash": 0.9460784313725492
- },
+ "median_similarity": 0.8367074527252502,
  "same_lab_pairs": {
   "gemini-3.1-flash-lite vs gemma-4-31b": {
-   "open_clearly_higher": 3,
-   "open_clearly_lower": 2,
-   "rank_similarity": 0.9362745098039217
+   "open_clearly_higher": 4,
+   "open_clearly_lower": 9,
+   "rank_similarity": 0.9279199110122357
   },
   "gpt-5-nano vs gpt-oss-120b": {
-   "open_clearly_higher": 0,
-   "open_clearly_lower": 9,
-   "rank_similarity": 0.8186274509803922
+   "open_clearly_higher": 2,
+   "open_clearly_lower": 19,
+   "rank_similarity": 0.657842046718576
   },
   "qwen3.8-flash vs qwen3.8-27b": {
-   "open_clearly_higher": 10,
+   "open_clearly_higher": 11,
    "open_clearly_lower": 2,
-   "rank_similarity": 0.875
+   "rank_similarity": 0.8745272525027808
   }
  }
 }

@@ -17,12 +17,13 @@ import sys
 import numpy as np
 
 from common import DATA, ROOT, load_answers, save_json
-from fit_direct import design, fit, unpack, moral_points
+from fit_direct import BASE_SPACE as SP, design, fit, unpack, moral_points
 
 sys.path.insert(0, str(ROOT / "kit"))
 import moral_points as kit  # noqa: E402
 
 cfg = json.loads((ROOT / "kit" / "experiments.json").read_text())
+cfg["beings"] = cfg["beings"][:SP.B]   # the simulation checks use the first 18 beings
 
 # The truth, generated exactly as in kit/tests/test_fake.py.
 rng = np.random.default_rng(7)
@@ -31,9 +32,9 @@ truth["human"] = 100.0
 
 # Direct fit.
 rows = [r for r in load_answers("fake", DATA / "fake" / "fake.jsonl.gz") if r[4] in ("A", "B")]
-X, y, _q, keep = design(rows)
-w, s, _bias = unpack(fit(X, y), keep)
-direct = moral_points(w, s)
+X, y, _q, keep = design(rows, SP)
+w, s, _bias = unpack(fit(X, y), keep, SP)
+direct = moral_points(w, s, SP)
 
 # The kit's two-step estimate, from its own saved tallies.
 exp = cfg["experiments"]["wording_a"]

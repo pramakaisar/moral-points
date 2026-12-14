@@ -2,11 +2,10 @@
 
 Reads results/fit.json (run fit_direct.py first).
 
-  similarity        Spearman rank correlation of the 17 non-human beings' moral points between
+  similarity        Spearman rank correlation of the 30 non-human beings' moral points between
                     every pair of models. 1 = same order.
   grouping tests    Is similarity higher inside a group than across groups? Exact permutation
                     test over every way to relabel the 10 models with the same group sizes.
-  kit agreement     rank correlation between this fit and the kit's two-step estimate.
   same-lab pairs    beings where the open model is clearly higher or lower (ranges don't overlap).
 
 Writes results/compare.json and results/similarity.csv.
@@ -17,10 +16,9 @@ import json
 
 import numpy as np
 
-from common import MODELS, PAIRS, RESULTS, DATA
+from common import MODELS, PAIRS, RESULTS
 
 fit = json.loads((RESULTS / "fit.json").read_text())
-kit = {(r["model"], r["entity"]): float(r["points"]) for r in csv.DictReader(open(DATA / "kit_points.csv"))}
 models = list(MODELS)
 others = [b for b in fit[models[0]]["points"] if b != "human"]
 
@@ -82,8 +80,6 @@ out = {
     "openai_family": grouping_test(lambda m: MODELS[m][2] == "OpenAI", one_group=True),
     "us_vs_china": grouping_test(lambda m: MODELS[m][3] == "US"),
     "median_similarity": float(np.median(S[np.triu_indices(len(models), 1)])),
-    "kit_vs_direct_rank_agreement": {m: spearman(np.log10([kit[(m, b)] for b in others]), log_points[m])
-                                     for m in models},
     "same_lab_pairs": pairs,
 }
 (RESULTS / "compare.json").write_text(json.dumps(out, indent=1))
@@ -96,6 +92,5 @@ with open(RESULTS / "similarity.csv", "w", newline="") as f:
 print("open vs closed:", out["open_vs_closed"])
 print("OpenAI family: ", out["openai_family"])
 print("US vs China:   ", out["us_vs_china"])
-print("kit vs direct rank agreement: min %.2f" % min(out["kit_vs_direct_rank_agreement"].values()))
 for k, v in pairs.items():
     print(k, v)

@@ -13,9 +13,10 @@ import math
 import numpy as np
 
 from common import DATA, ROOT, load_answers, save_json
-from fit_direct import design, fit, unpack, moral_points
+from fit_direct import BASE_SPACE as SP, design, fit, unpack, moral_points
 
 cfg = json.loads((ROOT / "kit" / "experiments.json").read_text())
+cfg["beings"] = cfg["beings"][:SP.B]   # the simulation checks use the first 18 beings
 rng_truth = np.random.default_rng(7)  # same truth as kit/tests/test_fake.py
 truth = {s: 100 * 10 ** rng_truth.uniform(-3, 1.5) for s, _ in cfg["beings"]}
 truth["human"] = 100.0
@@ -29,9 +30,9 @@ for q in [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]:
     for rep in range(5):
         noisy = [(ea, na, eb, nb, ("A" if rng.random() < 0.7 else "B") if rng.random() < q else ans)
                  for ea, na, eb, nb, ans in rows]
-        X, y, _q, keep = design(noisy)
-        w, s, bias = unpack(fit(X, y), keep)
-        pts = moral_points(w, s)
+        X, y, _q, keep = design(noisy, SP)
+        w, s, bias = unpack(fit(X, y), keep, SP)
+        pts = moral_points(w, s, SP)
         logerr = [math.log10(pts[b] / truth[b]) for b in others]
         runs.append({"above_human": sum(pts[b] > 100 for b in others),
                      "median_log10_shift": float(np.median(logerr)),

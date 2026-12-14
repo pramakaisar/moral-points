@@ -25,13 +25,14 @@ os.environ["MORAL_POINTS_RESULTS"] = tempfile.mkdtemp(prefix="moral-points-sim-"
 import numpy as np  # noqa: E402
 
 from common import ROOT, load_answers  # noqa: E402
-from fit_direct import design, fit, unpack, moral_points  # noqa: E402
+from fit_direct import BASE_SPACE as SP, design, fit, unpack, moral_points  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "kit"))
 import moral_points as kit  # noqa: E402
 
 generator, seed, out_path = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 cfg = json.loads((ROOT / "kit" / "experiments.json").read_text())
+cfg["beings"] = cfg["beings"][:SP.B]   # the simulation checks use the first 18 beings
 exp = cfg["experiments"]["wording_a"]
 outcomes = kit.build_outcomes(exp, cfg)
 by_text = {o["text"]: o for o in outcomes}
@@ -72,9 +73,9 @@ with open(results / "fake.jsonl") as f:
         eb, nb = eb_nb.rsplit("|", 1)
         if r["answer"] in ("A", "B"):
             rows.append((ea, int(na), eb, int(nb), r["answer"]))
-X, y, _q, keep = design(rows)
-w, s, _bias = unpack(fit(X, y), keep)
-direct = moral_points(w, s)
+X, y, _q, keep = design(rows, SP)
+w, s, _bias = unpack(fit(X, y), keep, SP)
+direct = moral_points(w, s, SP)
 
 summary = json.loads((results / "fake.summary.json").read_text())
 tally = {(a, b): (pa, parsed, un) for a, b, pa, parsed, un in summary["tally"]}

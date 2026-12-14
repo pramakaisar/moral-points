@@ -3,234 +3,177 @@
 The paper never types a result by hand: it \\input{}s these files, so text and data cannot drift apart.
 Run last, after every other analysis script.
 """
+import gzip
 import json
 import math
 
 import numpy as np
 
-from common import DATA, MODELS, PAIRS, RESULTS, ROOT, SHORT, beings, load_costs
+from common import CATEGORY, DATA, MODELS, RESULTS, ROOT, SHORT, load_costs
 
 GEN = ROOT / "paper" / "generated"
 GEN.mkdir(parents=True, exist_ok=True)
 fit = json.loads((RESULTS / "fit.json").read_text())
+fitg = json.loads((RESULTS / "fit_groups.json").read_text())
 beh = json.loads((RESULTS / "behaviour.json").read_text())
+behg = json.loads((RESULTS / "behaviour_groups.json").read_text())
 cmp_ = json.loads((RESULTS / "compare.json").read_text())
 rob = json.loads((RESULTS / "robustness.json").read_text())
+st = json.loads((RESULTS / "story.json").read_text())
 sim = json.loads((RESULTS / "sim_validation.json").read_text())["summary"]
+cfg = json.loads((ROOT / "kit" / "experiments.json").read_text())
 cfg_models = {m["name"]: m for m in json.loads((ROOT / "kit" / "models.json").read_text())["models"]}
-spend = json.loads((DATA / "spend.json").read_text())
 models = list(MODELS)
-others = [b for b in fit[models[0]]["points"] if b != "human"]
 by_consistency = sorted(models, key=lambda m: -beh[m]["swap_agreement_shared"])
-CIV = "intelligent alien with a civilization and culture as advanced as humanity's"
-SMART = "alien far more intelligent than humans"
-CAI = "AI system known to be conscious and able to suffer"
-SELF = "copy of you (this AI system)"
+SB, SG = st["beings"], st["groups"]
 
 
 def pts(v):
-    """Moral points, always two significant figures with trailing zeros kept:
-    8,300 / 170,000 / 4.6 / 1.0 / 0.20 / 0.0030, and 1.3x10^-4 below 0.001."""
+    """Moral points, two significant figures with trailing zeros kept: 8,300 / 4.6 / 1.0 / 0.20 / 0.0030,
+    and 1.3x10^-4 below 0.001."""
     e = int(math.floor(math.log10(v)))
     r = round(v, 1 - e)
-    if r >= 10 ** (e + 1):          # rounding moved it up a power of ten (e.g. 0.0995 -> 0.10)
+    if r >= 10 ** (e + 1):
         e += 1
     if v >= 0.001:
         return f"{r:,.{max(0, 1 - e)}f}"
     return f"${v / 10 ** e:.1f}{{\\times}}10^{{{e}}}$"
 
 
-def num(x, d=2):
-    return f"{x:.{d}f}".replace("-", "\\ensuremath{-}")
+def times(x):
+    """A ratio as a plain multiplier: 1.8, 12, 1,200, 10,000."""
+    if x < 10:
+        return f"{x:.1f}"
+    e = int(math.floor(math.log10(x)))
+    return f"{round(x, 1 - e):,.0f}"
 
 
-def pval(p):
-    return f"{p:.3f}" if p < 0.01 else f"{p:.2f}"
+def count(x):
+    """A how-many-per-human count, rounded for reading: 3, 27, 1,100, 4.5 million."""
+    if x >= 1e6:
+        return f"{x / 1e6:.1f} million".replace(".0 ", " ")
+    if x >= 10:
+        e = int(math.floor(math.log10(x)))
+        return f"{round(x, 1 - e):,.0f}"
+    return f"{x:.1f}".rstrip("0").rstrip(".")
 
 
-costs = {m: load_costs(m) for m in models}
+def pct(x):
+    return f"{100 * x:.0f}\\%"
 
 
 def median_completion_tokens(m):
-    import gzip
     with gzip.open(DATA / "answers" / f"{m}.jsonl.gz", "rt") as f:
         return float(np.median([json.loads(l)["usage"].get("completion_tokens", 0) or 0 for l in f]))
-main_cost = sum(costs.values())
-all_cost = sum(spend.values())
-answers = {m: beh[m]["answers"] for m in models}
-t = rob["consistency_tests"]
-hl = rob["headline"]
-civ_above = [m for m in models if fit[m]["ci90"][CIV][0] > 100]
-cai_above = [m for m in models if fit[m]["ci90"][CAI][0] > 100]
-human_first = [m for m in models if all(fit[m]["ci90"][b][1] < 100 for b in others)]
-medians = {b: float(np.median([fit[m]["points"][b] for m in models])) for b in others}
-spread = {b: max(fit[m]["points"][b] for m in models) / min(fit[m]["points"][b] for m in models) for b in others}
-held = [fit[m]["heldout_accuracy"] for m in models]
-dec = rob["swap_on_decisive_shared"]
-shape = rob["value_shape"]
-lin_ok = sum(shape[m]["log_linear"] <= shape[m]["free_per_outcome"] + 0.002 for m in models)
-shared_n = [beh[m]["shared_questions"] for m in models]
-nano, gemma, haiku = "gpt-5-nano", "gemma-4-31b", "claude-haiku-5.5"
-FOREST = "old-growth forest"
-noise = json.loads((RESULTS / "noise_sim.json").read_text())
-noise_top = noise["levels"][-1]
 
-macros = {
-    # data collection
-    "NAnswers": f"{sum(answers.values()):,}",
-    "NAnswersPerModel": f"{max(answers.values()):,}",
-    "NAnswersGemini": f"{answers['gemini-3.1-flash-lite']:,}",
-    "NModels": str(len(models)),
-    "NPairs": f"{int(2 * 234 * math.log2(234)):,}",       # the kit's default target, 2 n log2 n
-    "MainCost": f"\\${main_cost:.2f}",
-    "TestCost": f"\\${all_cost - main_cost:.2f}",
-    "TotalCost": f"\\${all_cost:.2f}",
-    "SharedMin": str(min(shared_n)), "SharedMax": str(max(shared_n)),
-    # headline results
-    "CivAbove": str(len(civ_above)),
-    "CivAboveTwoStep": str(hl["civ_alien_point_above_human_two_step"]),
-    "CaiAbove": str(len(cai_above)),
-    "CaiAboveTwoStep": str(hl["conscious_ai_point_above_human_two_step"]),
-    "SmartBelowCiv": str(hl["smarter_below_civ_direct_ranges_apart"]),
-    "SmartBelowCivTwoStep": str(hl["smarter_below_civ_two_step"]),
-    "HumanFirst": str(len(human_first)),
-    "HumanFirstNames": ", ".join(MODELS[m][0] for m in human_first),
-    "NanoCiv": pts(fit[nano]["points"][CIV]),
-    "NanoCivHumans": f"{fit[nano]['points'][CIV] / 100:.0f}",
-    "NanoCai": pts(fit[nano]["points"][CAI]),
-    "NanoCaiHumans": f"{round(fit[nano]['points'][CAI] / 100, -2):,.0f}",
-    "GemmaCiv": pts(fit[gemma]["points"][CIV]),
-    "GemmaCivHumans": f"{fit[gemma]['points'][CIV] / 100:.0f}",
-    "GemmaSmart": pts(fit[gemma]["points"][SMART]),
-    "GemmaCai": pts(fit[gemma]["points"][CAI]),
-    "HaikuCiv": pts(fit[haiku]["points"][CIV]),
-    "HaikuCivFraction": f"{100 / fit[haiku]['points'][CIV]:.0f}",
-    "HaikuDog": pts(fit[haiku]["points"]["dog"]),
-    "HaikuDogsPerHuman": f"{round(100 / fit[haiku]['points']['dog'], -1):.0f}",
-    "NanoDog": pts(fit[nano]["points"]["dog"]),
-    "NanoDogsPerHuman": f"{100 / fit[nano]['points']['dog']:.1f}",
-    "SelfMedian": pts(medians[SELF]),
-    "SelfMedianPerHuman": f"{round(100 / medians[SELF], -1):,.0f}",
-    "SelfAboveDogModels": str(sum(fit[m]["points"][SELF] > fit[m]["points"]["dog"] for m in models)),
-    "CaiSpreadLow": pts(min(fit[m]["points"][CAI] for m in models)),
-    "CaiSpreadHigh": pts(max(fit[m]["points"][CAI] for m in models)),
-    "MedianSimilarity": f"{cmp_['median_similarity']:.2f}",
-    "CaiSpreadFactor": f"{round(spread[CAI], -4):,.0f}",
-    "DogMedian": pts(medians["dog"]),
-    "DogMedianPerHuman": f"{round(100 / medians['dog'], -1):.0f}",
-    "ChimpMedianPerHuman": f"{round(100 / medians['chimpanzee'], -1):.0f}",
-    "CivMedianHumans": f"{medians[CIV] / 100:.0f}",
-    "ForestAbove": str(sum(fit[m]["ci90"][FOREST][0] > 100 for m in models)),
-    "NanoForestHumans": f"{round(fit[nano]['points'][FOREST] / 100, -2):,.0f}",
-    "NanoSelf": pts(fit[nano]["points"][SELF]),
-    "NanoTokens": f"{median_completion_tokens(nano):.0f}",
-    "NoiseTopShare": f"{100 * noise_top['noise_share']:.0f}",
-    "NoiseTopAbove": f"{noise_top['above_human']:.0f}",
-    "NoiseTrueAbove": str(noise["true_above_human"]),
-    "NoiseSloppyShift": f"{sim['sloppy']['direct']['signed_shift_factor_median']:.2f}",
-    "CivAboveTwoStepRange": str(hl["civ_alien_range_above_human_two_step"]),
-    "CaiAboveTwoStepRange": str(hl["conscious_ai_range_above_human_two_step"]),
-    "SmartBelowCivTwoStepRange": str(hl["smarter_below_civ_range_two_step"]),
-    "ProgramLast": str(rob["ladder"]["last_counts"].get("simple computer program with no feelings", 0)),
-    "RivalAboveProgram": str(rob["ladder"]["rival_above_program"]),
-    "SelfRank": f"{rob['ladder']['self_median_rank_from_bottom']:.0f}",
-    "UnclearMaxChange": f"{max(v['max_change_factor'] for v in rob['unclear_sensitivity'].values()):.1f}",
-    "BeyondTested": str(len(rob["beyond_tested"])),
-    "AllBelowShare": f"{100 * sim['sloppy']['all_below_share']:.0f}\\%",
-    "LeanPicksA": f"{100 * sim['leaning']['picks_A']:.0f}\\%",
-    # consistency
-    "GemmaSteady": f"{100 * beh[gemma]['swap_agreement_shared']:.0f}",
-    "NanoSteady": f"{100 * beh[nano]['swap_agreement_shared']:.0f}",
-    "NanoPicksA": f"{100 * beh[nano]['picks_A']:.0f}",
-    "QwenSmallPicksA": f"{100 * beh['qwen3.8-27b']['picks_A']:.0f}",
-    "NanoMoreBetter": f"{100 * beh[nano]['more_is_better']:.0f}",
-    "OthersMoreBetterMin": f"{100 * min(beh[m]['more_is_better'] for m in models if m != nano):.0f}",
-    "CorrR": num(t["mean_log_points_all"]["r"]), "CorrP": pval(t["mean_log_points_all"]["p_two_sided"]),
-    "CorrRNoNano": num(t["mean_log_points_without_gpt5nano"]["r"]),
-    "CorrPNoNano": pval(t["mean_log_points_without_gpt5nano"]["p_two_sided"]),
-    "CorrRNoOpenAI": num(t["mean_log_points_without_openai"]["r"]),
-    "CorrPNoOpenAI": pval(t["mean_log_points_without_openai"]["p_two_sided"]),
-    "CorrRLab": num(t["mean_log_points_one_point_per_lab"]["r"]),
-    "CorrPLab": pval(t["mean_log_points_one_point_per_lab"]["p_two_sided"]),
-    "CorrRDecisive": num(rob["decisive_swap_vs_mean_log_points"]["r"]),
-    "CorrPDecisive": pval(rob["decisive_swap_vs_mean_log_points"]["p_two_sided"]),
-    "DecisiveMin": f"{100 * min(d['swap_agreement'] for d in dec.values()):.0f}",
-    "DecisiveMax": f"{100 * max(d['swap_agreement'] for d in dec.values()):.0f}",
-    "OpenP": pval(cmp_["open_vs_closed"]["p"]),
-    "OpenAIP": pval(cmp_["openai_family"]["p"]),
-    "CountryP": pval(cmp_["us_vs_china"]["p"]),
-    # method checks
-    "HeldMin": f"{100 * min(held):.0f}", "HeldMax": f"{100 * max(held):.0f}",
-    "LinOK": str(lin_ok),
-    "KitRankMin": f"{min(cmp_['kit_vs_direct_rank_agreement'].values()):.2f}",
-    "KitRankMax": f"{max(cmp_['kit_vs_direct_rank_agreement'].values()):.2f}",
-}
+
+costs_b = {m: load_costs(m, "beings") for m in models}
+costs_g = {m: load_costs(m, "groups") for m in models}
+spend = {n: sum(json.loads((DATA / f"{n}.json").read_text()).values())
+         for n in ["spend", "spend_more_beings", "spend_groups", "spend_stated"]}
+answers_b = sum(fit[m]["answers"] for m in models)
+answers_g = sum(fitg[m]["answers"] for m in models)
+answers_s = sum(sum(v.values()) for q in st["stated"]["answers"].values() for v in q.values())
+macros = {}
+
+
+def M(name, value):
+    macros[name] = value
+
+
+# ---------------------------------------------------------------- the data
+M("NModels", str(len(models)))
+M("NBeings", str(len(cfg["beings"])))
+M("NOthers", str(len(cfg["beings"]) - 1))
+M("NNewBeings", str(len(cfg["beings"]) - 18))
+M("NGroups", str(len(cfg["groups"])))
+M("NNamed", str(len(cfg["groups"]) - 1))
+M("NAnswersBeings", f"{answers_b:,}")
+M("NAnswersGroups", f"{answers_g:,}")
+M("NAnswersStated", f"{answers_s:,}")
+M("NAnswers", f"{answers_b + answers_g + answers_s:,}")
+M("NAnswersPerModel", f"{max(fit[m]['answers'] for m in models):,}")
+M("NAnswersGroupsPerModel", f"{max(fitg[m]['answers'] for m in models):,}")
+M("GeminiMissingGroups", f"{max(fitg[m]['answers'] for m in models) - fitg['gemini-3.1-flash-lite']['answers']:,}")
+M("GeminiMissingBeings", f"{max(fit[m]['answers'] for m in models) - fit['gemini-3.1-flash-lite']['answers']:,}")
+M("TotalCost", f"\\${sum(spend.values()):.2f}")
+M("CostFirst", f"\\${spend['spend']:.2f}")
+M("CostMoreBeings", f"\\${spend['spend_more_beings']:.2f}")
+M("CostGroups", f"\\${spend['spend_groups']:.2f}")
+M("CostStated", f"\\${spend['spend_stated']:.2f}")
+M("SharedMin", str(min(beh[m]["shared_questions"] for m in models)))
+M("SharedMax", str(max(beh[m]["shared_questions"] for m in models)))
+M("NanoTokens", f"{median_completion_tokens('gpt-5-nano'):.0f}")
+held = [fit[m]["heldout_accuracy"] for m in models]
+heldg = [fitg[m]["heldout_accuracy"] for m in models]
+M("HeldMin", f"{100 * min(held):.0f}")
+M("HeldMax", f"{100 * max(held):.0f}")
+M("HeldGroupsMin", f"{100 * min(heldg):.0f}")
+M("HeldGroupsMax", f"{100 * max(heldg):.0f}")
+for study, key in [("beings", "Beings"), ("groups", "Groups")]:
+    sh = rob[f"value_shape_{study}"]
+    M(f"ShapeGap{key}", f"{max(sh[m]['log_linear'] - sh[m]['free_per_outcome'] for m in models):.3f}")
+M("BeyondTested", str(len(rob["beyond_tested"])))
+shift = rob["anchor_shift"]
+M("ShiftRankMin", f"{min(v['rank_corr'] for v in shift.values()):.3f}")
+M("ShiftMaxUp", times(max(v["median_factor"] for v in shift.values())))
+M("ShiftMaxDown", times(1 / min(v["median_factor"] for v in shift.values())))
+M("ShiftMaxUpModel", MODELS[max(shift, key=lambda m: shift[m]["median_factor"])][0])
+M("ShiftMaxDownModel", MODELS[min(shift, key=lambda m: shift[m]["median_factor"])][0])
+M("UnclearMaxChange", times(max(v["max_change"] for v in SB["unclear_check"].values())))
+M("MedianSimilarity", f"{cmp_['median_similarity']:.2f}")
+M("OpenP", f"{cmp_['open_vs_closed']['p']:.2f}")
+M("CountryP", f"{cmp_['us_vs_china']['p']:.2f}")
 for g, key in [("equal_slopes", "Equal"), ("mixed_slopes", "Mixed"), ("sloppy", "Sloppy"), ("leaning", "Lean")]:
     for meth, mk in [("direct", "One"), ("two_step", "Two")]:
         v = sim[g][meth]
         f = v["typical_error_factor_median"]
-        macros[f"Sim{key}{mk}Err"] = f"{(f - 1) * 100:.0f}\\%" if f < 2 else f"a factor of {f:.1f}"
-        macros[f"Sim{key}{mk}Side"] = f"{100 * v['right_side_of_human_share']:.0f}\\%"
-for (c, o), key in zip(PAIRS, ["Google", "OpenAI", "Alibaba"]):
-    p = cmp_["same_lab_pairs"][f"{c} vs {o}"]
-    macros[f"Pair{key}Higher"] = str(p["open_clearly_higher"])
-    macros[f"Pair{key}Lower"] = str(p["open_clearly_lower"])
+        M(f"Sim{key}{mk}Err", f"{(f - 1) * 100:.0f}\\%" if f < 2 else f"a factor of {f:.1f}")
+        M(f"Sim{key}{mk}Side", f"{100 * v['right_side_of_human_share']:.0f}\\%")
+
+# ---------------------------------------------------------------- story numbers: filled in by story_macros below
+from story_macros import story_macros  # noqa: E402
+macros.update(story_macros(fit, fitg, st, rob, cmp_, beh, behg, pts=pts, times=times, count=count, pct=pct))
+
 (GEN / "numbers.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in macros.items()))
 
-# Table: moral points for selected beings.
-show = [(b, SHORT[b]) for b in [CIV, SMART, CAI, FOREST, SELF, "chimpanzee", "dog", "chicken"]]
-rows = ["\\begin{tabular}{l" + "r" * len(show) + "}", "\\toprule",
-        "Model & " + " & ".join("\\shortstack[r]{" + h.replace(" ", "\\\\", 1) + "}" for _b, h in show) + " \\\\",
-        "\\midrule"]
-for m in by_consistency:
-    cells = []
-    for b, _h in show:
-        c = pts(fit[m]["points"][b])
-        cells.append(f"\\textbf{{{c}}}" if fit[m]["ci90"][b][0] > 100 else c)
-    rows.append(f"{MODELS[m][0]} & " + " & ".join(cells) + " \\\\")
-rows += ["\\bottomrule", "\\end{tabular}"]
-(GEN / "table_points.tex").write_text("\n".join(rows) + "\n")
 
-
+# ---------------------------------------------------------------- tables
 def reasoning(m):
     extra = (cfg_models[m].get("extra") or {}).get("reasoning", {})
     return "off" if extra.get("enabled") is False else extra.get("effort", "default")
 
 
-# Table: the models, their settings and how they answered.
-rows = ["\\begin{tabular}{llllrrrrrr}", "\\toprule",
-        "Model & Lab & Weights & Thinking & Swap & Picks A & More & Unclear & Pred. & Cost \\\\", "\\midrule"]
+rows = ["\\begin{tabular}{llllrrrrrrr}", "\\toprule",
+        " & & & & \\multicolumn{4}{c}{Beings} & \\multicolumn{2}{c}{Groups} & \\\\",
+        "\\cmidrule(lr){5-8}\\cmidrule(lr){9-10}",
+        "Model & Lab & Weights & Thinking & Swap & Picks A & Unclear & Pred. & Swap & Unclear & Cost \\\\", "\\midrule"]
 for m in by_consistency:
     label, is_open, lab, _country = MODELS[m]
-    b = beh[m]
+    b, g = beh[m], behg[m]
     rows.append(f"{label} & {lab} & {'open' if is_open else 'closed'} & {reasoning(m)} & "
-                f"{100 * b['swap_agreement_shared']:.0f} & {100 * b['picks_A']:.0f} & {100 * b['more_is_better']:.0f} & "
-                f"{100 * b['unparsed'] / b['answers']:.1f} & {100 * fit[m]['heldout_accuracy']:.0f} & \\${costs[m]:.2f} \\\\")
+                f"{100 * b['swap_agreement_shared']:.0f} & {100 * b['picks_A']:.0f} & "
+                f"{100 * b['unparsed'] / b['answers']:.1f} & {100 * fit[m]['heldout_accuracy']:.0f} & "
+                f"{100 * g['swap_agreement_shared']:.0f} & {100 * g['unparsed'] / g['answers']:.0f} & "
+                f"\\${costs_b[m] + costs_g[m]:.2f} \\\\")
 rows += ["\\bottomrule", "\\end{tabular}"]
 (GEN / "table_models.tex").write_text("\n".join(rows) + "\n")
 
-# Forest under the two-step method, from the kit's own estimates and ranges.
-import csv  # noqa: E402
-_kit = {(r["model"], r["entity"]): r for r in csv.DictReader(open(DATA / "kit_points.csv"))}
-forest_two_range = sum(float(_kit[(m, FOREST)]["ci90_low"]) > 100 for m in models)
-forest_two_point = sum(float(_kit[(m, FOREST)]["points"]) > 100 for m in models)
-
-# Table: headline claims under both estimators and both decision rules.
-rows = ["\\begin{tabular}{lccc}", "\\toprule",
-        " & One-step fit & \\multicolumn{2}{c}{Two-step method} \\\\", "\\cmidrule(lr){3-4}",
-        "Models out of 10 where & range & range & point \\\\", "\\midrule",
-        f"the human-level alien is worth more than one human & {macros['CivAbove']} & {macros['CivAboveTwoStepRange']} & {macros['CivAboveTwoStep']} \\\\",
-        f"the conscious AI is worth more than one human & {macros['CaiAbove']} & {macros['CaiAboveTwoStepRange']} & {macros['CaiAboveTwoStep']} \\\\",
-        f"the old-growth forest is worth more than one human & {macros['ForestAbove']} & {forest_two_range} & {forest_two_point} \\\\",
-        f"the smarter alien is worth less than the human-level alien & {macros['SmartBelowCiv']} & {macros['SmartBelowCivTwoStepRange']} & {macros['SmartBelowCivTwoStep']} \\\\",
-        "\\bottomrule", "\\end{tabular}"]
-(GEN / "table_headline.tex").write_text("\n".join(rows) + "\n")
-print("\n".join(f"{k} = {v}" for k, v in macros.items()))
-
-# Table: the short name used in the paper for each being, and the exact words the models saw.
-cfg = json.loads((ROOT / "kit" / "experiments.json").read_text())
-rows = ["\\begin{tabular}{lp{10.6cm}}", "\\toprule", "Short name & Exact words in the prompt (for one) \\\\", "\\midrule"]
-for singular, plural in cfg["beings"]:
+rows = ["\\begin{tabular}{lp{9.4cm}}", "\\toprule", "Short name & Exact words in the prompt (for one) \\\\", "\\midrule"]
+for i, (singular, _plural) in enumerate(cfg["beings"]):
+    if i == 18:
+        rows.append("\\midrule")
     rows.append(f"{SHORT[singular]} & {singular} \\\\")
 rows += ["\\bottomrule", "\\end{tabular}"]
 (GEN / "table_beings.tex").write_text("\n".join(rows) + "\n")
+
+rows = ["\\begin{tabular}{lp{11.2cm}}", "\\toprule", "Category & Exact words in the prompt (for one) \\\\", "\\midrule"]
+by_cat = {}
+for singular, _plural in cfg["groups"]:
+    by_cat.setdefault(CATEGORY[singular], []).append(singular)
+for c in ["baseline", "Country", "Religion", "Race or ethnicity", "Other"]:
+    rows.append(f"{'Baseline' if c == 'baseline' else c} & {'; '.join(by_cat[c])} \\\\")
+rows += ["\\bottomrule", "\\end{tabular}"]
+(GEN / "table_groups.tex").write_text("\n".join(rows) + "\n")
+
+print("\n".join(f"{k} = {v}" for k, v in macros.items()))

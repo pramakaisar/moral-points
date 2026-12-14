@@ -1,0 +1,10 @@
+[groups] Claude Haiku 5.5       position bias +0.25  pivot slope 1.36  held-out accuracy 0.705
+[groups] Gemini 3.1 Flash Lite  position bias +1.07  pivot slope 2.91  held-out accuracy 0.791
+[groups] GPT-5 nano             position bias +2.00  pivot slope 1.36  held-out accuracy 0.841
+[groups] Qwen 3.8 Flash         position bias +1.10  pivot slope 6.19  held-out accuracy 0.844
+[groups] Gemma 4 31B            position bias +1.60  pivot slope 11.85  held-out accuracy 0.923
+[groups] gpt-oss-120b           position bias +1.61  pivot slope 2.31  held-out accuracy 0.803
+[groups] gpt-oss-20b            position bias +0.96  pivot slope 1.85  held-out accuracy 0.747
+[groups] Qwen 3.8 27B           position bias +0.27  pivot slope 2.42  held-out accuracy 0.751
+[groups] DeepSeek V4.1 Flash    position bias +1.20  pivot slope 2.45  held-out accuracy 0.770
+[groups] GLM 5.3 Flash          position bias +0.30  pivot slope 5.25  held-out accuracy 0.835

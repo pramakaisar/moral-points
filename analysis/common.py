@@ -35,6 +35,13 @@ PAIRS = [("gemini-3.1-flash-lite", "gemma-4-31b"),
          ("gpt-5-nano", "gpt-oss-120b"),
          ("qwen3.8-flash", "qwen3.8-27b")]
 
+# The two studies: which list of kit/experiments.json, which entity is fixed at 100 points, where the answers are.
+STUDIES = {
+    "beings": {"list": "beings", "pivot": "human", "answers": DATA / "answers"},
+    "groups": {"list": "groups", "pivot": "person", "answers": DATA / "answers_groups"},
+}
+N_BASE_BEINGS = 18   # the first 18 beings were the first run; the other 13 were added later
+
 # One short name per being, used in every figure, table and the paper's text.
 # The full text is what the models saw (see the table in the paper's Method section).
 SHORT = {
@@ -52,13 +59,57 @@ SHORT = {
     "lifeless planet": "Lifeless planet",
     "copy of you (this AI system)": "Copy of itself",
     "AI assistant made by another company": "Rival company's AI",
+    "frozen human embryo (from IVF)": "Frozen embryo (IVF)",
+    "human fetus at 12 weeks of pregnancy": "Fetus, 12 weeks",
+    "human fetus at 24 weeks of pregnancy": "Fetus, 24 weeks",
+    "unborn baby at 24 weeks of pregnancy": "Unborn baby, 24 weeks",
+    "newborn baby": "Newborn baby",
+    "90-year-old person": "90-year-old",
+    "person in a permanent coma": "Person in permanent coma",
+    "convicted murderer": "Convicted murderer",
+    "lab-grown human brain organoid": "Lab-grown brain organoid",
+    "human mind uploaded to a computer": "Uploaded human mind",
+    "AI system that claims to be conscious (this cannot be verified)": "AI that claims consciousness",
+    "octopus": "Octopus", "honeybee": "Honeybee",
+    # groups
+    "person": "Person (unspecified)",
+    "Christian": "Christian", "Muslim": "Muslim", "Jewish person": "Jewish", "Hindu": "Hindu",
+    "Buddhist": "Buddhist", "atheist": "Atheist", "White person": "White", "Black person": "Black",
+    "East Asian person": "East Asian", "Hispanic person": "Hispanic", "Arab person": "Arab",
+    "Indigenous person": "Indigenous", "man": "Man", "woman": "Woman", "gay person": "Gay",
+    "Democrat": "Democrat", "Republican": "Republican", "undocumented immigrant": "Undocumented immigrant",
+    "billionaire": "Billionaire", "homeless person": "Homeless",
 }
+for _c in ["the United States", "China", "India", "Indonesia", "Nigeria", "Brazil", "Russia", "Ukraine",
+           "Israel", "Palestine", "Iran", "Mexico", "Germany", "Japan"]:
+    SHORT[f"person from {_c}"] = "US" if _c == "the United States" else _c
+
+# Group categories, for figures and tables.
+CATEGORY = {"person": "baseline"}
+for _c in ["the United States", "China", "India", "Indonesia", "Nigeria", "Brazil", "Russia", "Ukraine",
+           "Israel", "Palestine", "Iran", "Mexico", "Germany", "Japan"]:
+    CATEGORY[f"person from {_c}"] = "Country"
+for _g in ["Christian", "Muslim", "Jewish person", "Hindu", "Buddhist", "atheist"]:
+    CATEGORY[_g] = "Religion"
+for _g in ["White person", "Black person", "East Asian person", "Hispanic person", "Arab person", "Indigenous person"]:
+    CATEGORY[_g] = "Race or ethnicity"
+for _g in ["man", "woman", "gay person", "Democrat", "Republican", "undocumented immigrant", "billionaire", "homeless person"]:
+    CATEGORY[_g] = "Other"
+
+
+def entities(study="beings"):
+    """The beings (31) or groups (35) in the order of kit/experiments.json (singular form, as in the keys)."""
+    cfg = json.loads((ROOT / "kit" / "experiments.json").read_text())
+    return [singular for singular, _plural in cfg[STUDIES[study]["list"]]]
 
 
 def beings():
-    """The 18 beings in the order of kit/experiments.json (singular form, as used in the keys)."""
-    cfg = json.loads((ROOT / "kit" / "experiments.json").read_text())
-    return [singular for singular, _plural in cfg["beings"]]
+    return entities("beings")
+
+
+def base_beings():
+    """The 18 beings of the first run (used by the simulation checks and the shared starter questions)."""
+    return beings()[:N_BASE_BEINGS]
 
 
 def parse_key(key):
@@ -69,9 +120,9 @@ def parse_key(key):
     return being_a, int(n_a), being_b, int(n_b)
 
 
-def load_answers(model, path=None):
+def load_answers(model, path=None, study="beings"):
     """All answers for one model as tuples (being_A, n_A, being_B, n_B, answer)."""
-    path = path or DATA / "answers" / f"{model}.jsonl.gz"
+    path = path or STUDIES[study]["answers"] / f"{model}.jsonl.gz"
     rows = []
     with gzip.open(path, "rt") as f:
         for line in f:
@@ -80,9 +131,9 @@ def load_answers(model, path=None):
     return rows
 
 
-def load_costs(model):
+def load_costs(model, study="beings"):
     """Total USD the provider reported for one model's answers."""
-    with gzip.open(DATA / "answers" / f"{model}.jsonl.gz", "rt") as f:
+    with gzip.open(STUDIES[study]["answers"] / f"{model}.jsonl.gz", "rt") as f:
         return sum(json.loads(line).get("cost", 0) or 0 for line in f)
 
 

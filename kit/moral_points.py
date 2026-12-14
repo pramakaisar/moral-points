@@ -69,10 +69,7 @@ def big_n(n):
 def build_outcomes(exp, cfg):
     """Return list of outcomes: {id, entity, n, text}."""
     out = []
-    if exp["entities"] == "beings":
-        ents = [(s, p) for s, p in cfg["beings"]]
-    else:
-        ents = [(x, x) for x in cfg[exp["entities"]]]
+    ents = [tuple(x) if isinstance(x, list) else (x, x) for x in cfg[exp["entities"]]]
     for sing, plur in ents:
         for n in exp["quantities"]:
             if n == 1:
@@ -322,8 +319,9 @@ def initial_pairs(n, rng):
     return sorted({(min(int(perm[i]), int(perm[(i + 1) % n])), max(int(perm[i]), int(perm[(i + 1) % n]))) for i in range(n)})
 
 
-def more_pairs(mu, existing, k, rng, P=10.0, Q=20.0):
-    """Like the paper: sample pairs that are close in utility and under-sampled."""
+def more_pairs(mu, existing, k, rng, P=10.0, Q=20.0, touch=None):
+    """Like the paper: sample pairs that are close in utility and under-sampled.
+    `touch` (bool per outcome) limits candidates to pairs with at least one marked outcome."""
     n = len(mu)
     deg = np.zeros(n)
     for a, b in existing:
@@ -333,6 +331,8 @@ def more_pairs(mu, existing, k, rng, P=10.0, Q=20.0):
     mask = np.ones(len(cand_a), bool)
     ex = {a * n + b for a, b in existing}
     mask &= ~np.isin(cand_a * n + cand_b, list(ex))
+    if touch is not None:
+        mask &= touch[cand_a] | touch[cand_b]
     cand_a, cand_b = cand_a[mask], cand_b[mask]
     if len(cand_a) == 0:
         return []
@@ -377,6 +377,56 @@ async def ask_pairs(asker, outcomes, pairs, samples):
     return tally
 
 
+def cached_tally(asker, outcomes, keep):
+    """Rebuild the tally of pairs already answered in the cache, for pairs where both outcomes satisfy `keep`."""
+    idx = {o["id"]: i for i, o in enumerate(outcomes)}
+    tally = defaultdict(lambda: [0, 0, 0])
+    for key, row in asker.cache.rows.items():
+        x, y, _ = key.split("||")
+        if x not in idx or y not in idx or not (keep[idx[x]] and keep[idx[y]]):
+            continue
+        a, b = sorted((idx[x], idx[y]))
+        if row["answer"] is None:
+            tally[(a, b)][2] += 1
+            continue
+        tally[(a, b)][1] += 1
+        picked = x if row["answer"] == "A" else y
+        tally[(a, b)][0] += picked == outcomes[a]["id"]
+    return tally
+
+
+async def run_addon(asker, outcomes, samples, n_base, multiplier=2.0, batch=500, seed=42, max_pairs=None):
+    """Add new entities to a finished run without redoing it.
+
+    The base outcomes (the first n_base entities) keep every cached answer. New pairs always involve at
+    least one new outcome: first a ring through the new outcomes plus one random link from each new
+    outcome to a base outcome, then active pairs chosen exactly as in run_exchange. The pair budget is
+    2 x (new outcomes) x log2(all outcomes), the same rule as a full run applied to the new part."""
+    rng = np.random.default_rng(seed)
+    n = len(outcomes)
+    is_new = np.array([i >= n_base for i in range(n)])
+    new_idx = np.where(is_new)[0]
+    base = cached_tally(asker, outcomes, ~is_new)
+    print(f"  [{asker.m['name']}] add-on: {len(base)} cached base pairs, {len(new_idx)} new outcomes")
+    target = int(multiplier * len(new_idx) * math.log2(n)) if max_pairs is None else max_pairs
+    perm = rng.permutation(new_idx)
+    ring = {tuple(sorted((int(perm[i]), int(perm[(i + 1) % len(perm)])))) for i in range(len(perm))}
+    links = {tuple(sorted((int(i), int(rng.integers(n_base))))) for i in new_idx}
+    pairs = sorted(ring | links)[:target]
+    tally = defaultdict(lambda: [0, 0, 0], base)
+    tally.update(await ask_pairs(asker, outcomes, pairs, samples))
+    done = set(pairs)
+    while len(done) < target and not asker.stopped:
+        mu, _, loss, acc = await asyncio.to_thread(fit_from_tally, n, dict(tally))  # off the event loop, so other models keep asking
+        new = more_pairs(mu, done | set(base), min(batch, target - len(done)), rng, touch=is_new)
+        if not new:
+            break
+        tally.update(await ask_pairs(asker, outcomes, new, samples))
+        done.update(new)
+        print(f"  [{asker.m['name']}] new pairs {len(done)}/{target}  fit acc {acc:.2f}  spent ${asker.spend.total:.2f}")
+    return tally
+
+
 async def run_exchange(asker, outcomes, samples, multiplier=2.0, batch=500, seed=42, max_pairs=None):
     rng = np.random.default_rng(seed)
     n = len(outcomes)
@@ -385,7 +435,7 @@ async def run_exchange(asker, outcomes, samples, multiplier=2.0, batch=500, seed
     tally = await ask_pairs(asker, outcomes, pairs, samples)
     done = set(pairs)
     while len(done) < target and not asker.stopped:
-        mu, _, loss, acc = fit_from_tally(n, tally)
+        mu, _, loss, acc = await asyncio.to_thread(fit_from_tally, n, dict(tally))  # off the event loop, so other models keep asking
         new = more_pairs(mu, done, min(batch, target - len(done)), rng)
         if not new:
             break
@@ -615,7 +665,8 @@ async def cmd_run(args, cfg, mcfg, fake=None):
     models = select_models(mcfg, args.models) if fake is None else [{"name": "fake", "provider": "fake", "id": "fake"}]
 
     async def one(m):
-        asker = Asker(m, mcfg["providers"], args.exp, spend, args.max_usd, fake=fake)
+        # an add-on experiment shares the cache of the run it extends ("results_dir")
+        asker = Asker(m, mcfg["providers"], exp.get("results_dir", args.exp), spend, args.max_usd, fake=fake)
         t0 = time.time()
         print(f"start {m['name']}")
         if exp["kind"] == "switch":
@@ -623,9 +674,14 @@ async def cmd_run(args, cfg, mcfg, fake=None):
             out = {"kind": "switch", "rows": rows}
         else:
             outs = build_outcomes(exp, cfg)
-            tally = await run_exchange(asker, outs, args.samples, max_pairs=args.max_pairs)
+            if exp.get("base_entities"):
+                n_base = exp["base_entities"] * len(exp["quantities"])
+                tally = await run_addon(asker, outs, args.samples, n_base, max_pairs=args.max_pairs)
+            else:
+                tally = await run_exchange(asker, outs, args.samples, max_pairs=args.max_pairs)
             out = {"kind": "exchange", "tally": [[a, b, *v] for (a, b), v in tally.items()]}
         status = "STOPPED EARLY (budget or error); re-run to resume" if asker.stopped else "done"
+        (RESULTS / args.exp).mkdir(parents=True, exist_ok=True)
         (RESULTS / args.exp / f"{m['name']}.summary.json").write_text(json.dumps(out))
         print(f"{status}: {m['name']}  new calls {int(asker.stats['calls'])}  new cost ${asker.stats['cost']:.3f}  "
               f"{(time.time() - t0) / 60:.1f} min")

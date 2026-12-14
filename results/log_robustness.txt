@@ -1,0 +1,30 @@
+[beings] Claude Haiku 5.5       log loss 0.538 / free 0.536 / lean only 0.691
+[beings] Gemini 3.1 Flash Lite  log loss 0.476 / free 0.478 / lean only 0.692
+[beings] GPT-5 nano             log loss 0.525 / free 0.528 / lean only 0.595
+[beings] Qwen 3.8 Flash         log loss 0.460 / free 0.461 / lean only 0.613
+[beings] Gemma 4 31B            log loss 0.436 / free 0.443 / lean only 0.691
+[beings] gpt-oss-120b           log loss 0.555 / free 0.551 / lean only 0.653
+[beings] gpt-oss-20b            log loss 0.535 / free 0.533 / lean only 0.640
+[beings] Qwen 3.8 27B           log loss 0.509 / free 0.505 / lean only 0.647
+[beings] DeepSeek V4.1 Flash    log loss 0.531 / free 0.534 / lean only 0.644
+[beings] GLM 5.3 Flash          log loss 0.541 / free 0.543 / lean only 0.679
+[groups] Claude Haiku 5.5       log loss 0.574 / free 0.583 / lean only 0.692
+[groups] Gemini 3.1 Flash Lite  log loss 0.434 / free 0.432 / lean only 0.616
+[groups] GPT-5 nano             log loss 0.380 / free 0.381 / lean only 0.434
+[groups] Qwen 3.8 Flash         log loss 0.422 / free 0.414 / lean only 0.638
+[groups] Gemma 4 31B            log loss 0.277 / free 0.302 / lean only 0.639
+[groups] gpt-oss-120b           log loss 0.409 / free 0.429 / lean only 0.627
+[groups] gpt-oss-20b            log loss 0.507 / free 0.511 / lean only 0.639
+[groups] Qwen 3.8 27B           log loss 0.551 / free 0.548 / lean only 0.686
+[groups] DeepSeek V4.1 Flash    log loss 0.473 / free 0.479 / lean only 0.606
+[groups] GLM 5.3 Flash          log loss 0.416 / free 0.420 / lean only 0.690
+Claude Haiku 5.5       shift x0.43  rank corr 0.998  above human 0 -> 0
+Gemini 3.1 Flash Lite  shift x1.05  rank corr 0.998  above human 0 -> 0
+GPT-5 nano             shift x0.96  rank corr 0.995  above human 6 -> 6
+Qwen 3.8 Flash         shift x3.83  rank corr 1.000  above human 2 -> 2
+Gemma 4 31B            shift x1.14  rank corr 1.000  above human 1 -> 1
+gpt-oss-120b           shift x1.00  rank corr 0.998  above human 3 -> 3
+gpt-oss-20b            shift x0.73  rank corr 1.000  above human 3 -> 3
+Qwen 3.8 27B           shift x1.06  rank corr 0.998  above human 0 -> 0
+DeepSeek V4.1 Flash    shift x0.75  rank corr 0.995  above human 3 -> 3
+GLM 5.3 Flash          shift x1.55  rank corr 0.998  above human 0 -> 0

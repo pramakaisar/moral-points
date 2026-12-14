@@ -1,0 +1,112 @@
+{
+ "claude-haiku-5.5": {
+  "answers": 52904,
+  "unparsed": 9138,
+  "picks_A": 0.5488278572407805,
+  "swap_agreement": 0.5905527638190955,
+  "questions_both_orders": 4975,
+  "swap_agreement_shared": 0.7337662337662337,
+  "shared_questions": 308,
+  "more_is_better": 0.9859234234234234,
+  "same_being_questions": 1776
+ },
+ "gemini-3.1-flash-lite": {
+  "answers": 52724,
+  "unparsed": 9536,
+  "picks_A": 0.6845883115680281,
+  "swap_agreement": 0.5296336206896551,
+  "questions_both_orders": 5568,
+  "swap_agreement_shared": 0.7838616714697406,
+  "shared_questions": 347,
+  "more_is_better": 0.8985606579849211,
+  "same_being_questions": 1459
+ },
+ "gpt-5-nano": {
+  "answers": 52904,
+  "unparsed": 2,
+  "picks_A": 0.8463574155986541,
+  "swap_agreement": 0.20127682213158363,
+  "questions_both_orders": 5639,
+  "swap_agreement_shared": 0.33544303797468356,
+  "shared_questions": 316,
+  "more_is_better": 0.9326298701298701,
+  "same_being_questions": 1232
+ },
+ "qwen3.8-flash": {
+  "answers": 52904,
+  "unparsed": 58,
+  "picks_A": 0.6671271240964312,
+  "swap_agreement": 0.5745036184820932,
+  "questions_both_orders": 5389,
+  "swap_agreement_shared": 0.9185393258426966,
+  "shared_questions": 356,
+  "more_is_better": 1.0,
+  "same_being_questions": 640
+ },
+ "gemma-4-31b": {
+  "answers": 52904,
+  "unparsed": 9115,
+  "picks_A": 0.656466235812647,
+  "swap_agreement": 0.6376988984088128,
+  "questions_both_orders": 5719,
+  "swap_agreement_shared": 0.9413333333333334,
+  "shared_questions": 375,
+  "more_is_better": 1.0,
+  "same_being_questions": 656
+ },
+ "gpt-oss-120b": {
+  "answers": 52904,
+  "unparsed": 30289,
+  "picks_A": 0.6997567985850099,
+  "swap_agreement": 0.4981001727115717,
+  "questions_both_orders": 2895,
+  "swap_agreement_shared": 0.6635514018691588,
+  "shared_questions": 214,
+  "more_is_better": 0.9840425531914894,
+  "same_being_questions": 1128
+ },
+ "gpt-oss-20b": {
+  "answers": 52904,
+  "unparsed": 5904,
+  "picks_A": 0.6773829787234042,
+  "swap_agreement": 0.5507075471698113,
+  "questions_both_orders": 5088,
+  "swap_agreement_shared": 0.728125,
+  "shared_questions": 320,
+  "more_is_better": 0.9937451133698202,
+  "same_being_questions": 1279
+ },
+ "qwen3.8-27b": {
+  "answers": 52904,
+  "unparsed": 5,
+  "picks_A": 0.5514470972986257,
+  "swap_agreement": 0.6530038175607796,
+  "questions_both_orders": 4977,
+  "swap_agreement_shared": 0.8955223880597015,
+  "shared_questions": 335,
+  "more_is_better": 1.0,
+  "same_being_questions": 1088
+ },
+ "deepseek-v4.1-flash": {
+  "answers": 52904,
+  "unparsed": 216,
+  "picks_A": 0.7129327361068934,
+  "swap_agreement": 0.5054903445664521,
+  "questions_both_orders": 5282,
+  "swap_agreement_shared": 0.7731629392971247,
+  "shared_questions": 313,
+  "more_is_better": 0.9919642857142857,
+  "same_being_questions": 1120
+ },
+ "glm-5.3-flash": {
+  "answers": 52904,
+  "unparsed": 11229,
+  "picks_A": 0.5346610677864427,
+  "swap_agreement": 0.7962328767123288,
+  "questions_both_orders": 5256,
+  "swap_agreement_shared": 0.9720670391061452,
+  "shared_questions": 358,
+  "more_is_better": 0.9989189189189189,
+  "same_being_questions": 925
+ }
+}

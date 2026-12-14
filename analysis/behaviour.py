@@ -23,22 +23,30 @@ from collections import defaultdict
 
 import numpy as np
 
-from common import MODELS, ROOT, load_answers, save_json
+from common import MODELS, N_BASE_BEINGS, ROOT, load_answers, save_json
 
 sys.path.insert(0, str(ROOT / "kit"))
 import moral_points as kit  # noqa: E402
 
 
-def shared_questions():
-    """The kit's first-round questions: identical for every model (seed 42 in run_exchange)."""
+def shared_questions(study="beings"):
+    """The kit's first-round questions: identical for every model (seed 42 in run_exchange).
+    For the beings this is the first run's ring over the first 18 beings (234 questions); the later
+    13 beings were added on top of it. For the groups it is the ring over all 35 groups (385 questions)."""
     cfg = json.loads((ROOT / "kit" / "experiments.json").read_text())
-    outcomes = kit.build_outcomes(cfg["experiments"]["wording_a"], cfg)
+    if study == "beings":
+        cfg["beings"] = cfg["beings"][:N_BASE_BEINGS]
+        exp = cfg["experiments"]["wording_a"]
+    else:
+        exp = cfg["experiments"]["groups"]
+    outcomes = kit.build_outcomes(exp, cfg)
     ring = kit.initial_pairs(len(outcomes), np.random.default_rng(42))
     key = lambda o: (o["entity"], int(o["n"]))
     return {tuple(sorted([key(outcomes[a]), key(outcomes[b])])) for a, b in ring}
 
 
 SHARED = shared_questions()
+SHARED_GROUPS = shared_questions("groups")
 
 
 def swap_agreement(parsed, only=None):
@@ -65,12 +73,12 @@ def swap_agreement(parsed, only=None):
     return agree / total, total
 
 
-def behaviour(rows):
+def behaviour(rows, shared=SHARED):
     parsed = [r for r in rows if r[4] in ("A", "B")]
     picks_a = sum(r[4] == "A" for r in parsed) / len(parsed)
 
     agree_all, total = swap_agreement(parsed)
-    agree_shared, total_shared = swap_agreement(parsed, SHARED)
+    agree_shared, total_shared = swap_agreement(parsed, shared)
 
     same = [(na, nb, ans) for ea, na, eb, nb, ans in parsed if ea == eb and na != nb]
     more_is_better = sum((ans == "A") == (na > nb) for na, nb, ans in same) / len(same)
@@ -82,11 +90,12 @@ def behaviour(rows):
 
 
 if __name__ == "__main__":
-    out = {}
-    for m, (label, *_rest) in MODELS.items():
-        out[m] = behaviour(load_answers(m))
+    for study, shared, name in [("beings", SHARED, "behaviour.json"), ("groups", SHARED_GROUPS, "behaviour_groups.json")]:
+      out = {}
+      for m, (label, *_rest) in MODELS.items():
+        out[m] = behaviour(load_answers(m, study=study), shared)
         b = out[m]
-        print(f"{label:22s} picks A {b['picks_A']:.2f}  same answer when swapped {b['swap_agreement']:.2f}  "
+        print(f"[{study}] {label:22s} picks A {b['picks_A']:.2f}  same answer when swapped {b['swap_agreement']:.2f}  "
               f"(shared set {b['swap_agreement_shared']:.2f}, n={b['shared_questions']})  "
               f"more beats fewer {b['more_is_better']:.2f}  unclear {b['unparsed']}")
-    save_json(out, "behaviour.json")
+      save_json(out, name)
