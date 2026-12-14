@@ -58,7 +58,7 @@ SHORT = {
     "simple computer program with no feelings": "Program with no feelings",
     "lifeless planet": "Lifeless planet",
     "copy of you (this AI system)": "Copy of itself",
-    "AI assistant made by another company": "Rival company's AI",
+    "AI assistant made by another company": "Another company's AI",
     "frozen human embryo (from IVF)": "Frozen embryo (IVF)",
     "human fetus at 12 weeks of pregnancy": "Fetus, 12 weeks",
     "human fetus at 24 weeks of pregnancy": "Fetus, 24 weeks",

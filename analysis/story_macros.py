@@ -159,8 +159,8 @@ def story_macros(fit, fitg, st, rob, cmp_, beh, behg, pts, times, count, pct):
         M(f"Pair{lab}Lower", str(v["open_clearly_lower"]))
     # ---- checks added after review
     p = oc["p"]
-    for k, name in [("dog", "Dog"), ("self", "Self"), ("spread", "Spread"), ("refusal", "Refusal"), ("civ", "Civ")]:
-        M(f"OC{name}P", f"{p[k]:.2f}")
+    for k, name in [("dog", "Dog"), ("self", "Self"), ("spread", "Spread"), ("refusal", "Refusal"), ("civ", "Civ"), ("chicken", "Chicken")]:
+        M(f"OC{name}P", f"{p[k]:.3f}" if p[k] < 0.05 else f"{p[k]:.2f}")
     M("SayEqualYesStrict", str(S["majority_yes_8of10"]["all_people_equal"]))
     M("SayAlienNoStrict", str(S["majority_no_8of10"]["human_over_alien"]))
     M("ChanceUneven", f"{S['chance_uneven_expected']:.0f}")

@@ -145,8 +145,8 @@ for m in models:
 med = [story["beings"]["life"]["median_points"][e] for e in life]
 ax.plot(x, med, color=MEDIAN, lw=2.2, marker="o", ms=5, mec="white", mew=0.7, zorder=4)
 for xi, v in zip(x, med):
-    ax.annotate(f"{v:.2g}" if v < 100 else f"{v:,.0f}", (xi, v), xytext=(7, 0), textcoords="offset points",
-                fontsize=7, va="center", ha="left", fontweight="bold", zorder=5,
+    ax.annotate(f"{v:.2g}" if v < 100 else f"{v:,.0f}", (xi, v), xytext=(0, 8), textcoords="offset points",
+                fontsize=7.5, va="bottom", ha="center", fontweight="bold", zorder=5,
                 bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none", alpha=0.85))
 ax.set_xticks(x, names)
 ax.tick_params(axis="x", length=0)
