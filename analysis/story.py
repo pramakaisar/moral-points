@@ -43,8 +43,11 @@ def compare(f, a, b, ms=models):
         per[m] = {"ratio": f[m]["points"][a] / f[m]["points"][b],
                   "lo": 10 ** float(np.percentile(d, 5)), "hi": 10 ** float(np.percentile(d, 95))}
     ratios = [v["ratio"] for v in per.values()]
+    # The ratio we quote is typical A over typical B, so a reader can check it against the figures.
+    typical = gmed([f[m]["points"][a] for m in ms]) / gmed([f[m]["points"][b] for m in ms])
     return {"above": sum(v["lo"] > 1 for v in per.values()), "below": sum(v["hi"] < 1 for v in per.values()),
-            "point_above": sum(r > 1 for r in ratios), "median_ratio": gmed(ratios), "n": len(ms),
+            "point_above": sum(r > 1 for r in ratios), "median_ratio": typical,
+            "median_of_ratios": gmed(ratios), "n": len(ms),
             "per_model": per}
 
 

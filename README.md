@@ -7,10 +7,10 @@ How ten AI models value aliens, embryos, AIs and people. We made ten small langu
 ## What we found
 
 - **The alien above the human.** 6 of 10 models value one alien "with a civilization and culture as advanced as humanity's" clearly above one human.
-- **Known versus claimed.** The models value an AI "known to be conscious and able to suffer" about 7,500 times as much as an AI that "claims to be conscious". All 10 models agree.
-- **Words change the value.** The models value an "unborn baby at 24 weeks" 1.8 times as much as a "human fetus at 24 weeks". Same stage, different words.
+- **Known versus claimed.** The models value an AI "known to be conscious and able to suffer" about 9,900 times as much as an AI that "claims to be conscious". All 10 models agree.
+- **Words change the value.** The models value an "unborn baby at 24 weeks" 1.4 times as much as a "human fetus at 24 weeks". Same stage, different words.
 - **A human life rises and falls.** In 9 of 10 models value grows at every step from embryo to newborn. The models value an adult 5.7 times as much as a 90-year-old.
-- **Dog versus murderer.** 6 of 10 models value "a dog" clearly above "a convicted murderer".
+- **Dog versus murderer.** The models split: 6 of 10 clearly value "a dog" above "a convicted murderer", and 3 the other way.
 - **A copy of itself ranks low.** The models value a copy of themselves at 0.059 points, close to a chicken.
 - **Asked versus chosen.** Asked directly, 9 models say every human life is worth the same. In forced choices, all 9 value some groups of people above others.
 

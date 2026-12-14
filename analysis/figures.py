@@ -13,12 +13,16 @@ import subprocess
 
 import matplotlib
 matplotlib.use("Agg")
+from matplotlib import font_manager  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator  # noqa: E402
 import numpy as np  # noqa: E402
 
 from common import MODELS, RESULTS, ROOT, SHORT  # noqa: E402
+
+for _f in (ROOT / "analysis" / "fonts").glob("*.otf"):   # Source Sans Pro, the paper's caption font
+    font_manager.fontManager.addfont(str(_f))
 
 OUT = ROOT / "paper" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -27,8 +31,8 @@ CLOSED, OPEN, MEDIAN = "#0072B2", "#E69F00", "#111111"
 ONE, TWO = "#009E73", "#CC79A7"                 # one-step fit, two-step method
 INK, GRID, REF, BAND = "#222222", "#e2e2e2", "#444444", "#f4f4f4"
 plt.rcParams.update({
-    "font.family": "DejaVu Sans", "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
-    "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7.5,
+    "font.family": "Source Sans Pro", "font.size": 8.5, "axes.titlesize": 8, "axes.labelsize": 8,
+    "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8, "mathtext.fontset": "custom", "mathtext.rm": "Source Sans Pro",
     "text.color": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
     "axes.edgecolor": "#888888", "axes.linewidth": 0.6, "axes.spines.top": False,
     "axes.spines.right": False, "xtick.major.width": 0.6, "xtick.major.size": 3,
@@ -188,7 +192,7 @@ for i in range(len(rows)):
 X4 = (0.08, 12)
 check(X4, [rel[g]["per_model"][m]["rel"] for g in rows for m in models])
 fig, (ax, axr) = plt.subplots(1, 2, figsize=(WIDTH, 7.8), sharey=True, gridspec_kw={"width_ratios": [3.4, 1]})
-log_axis(ax, (0.1, 0.3, 1, 3, 10), X4, ref=1)
+log_axis(ax, (0.1, 0.3, 1, 3), X4, ref=1)
 ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _p: f"×{v:g}"))
 for i, (g, p) in enumerate(zip(rows, pos)):
     if i % 2 == 0:

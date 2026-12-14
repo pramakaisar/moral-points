@@ -1,7 +1,9 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[top=1in,bottom=1in,left=1.1in,right=1.1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage{XCharter}
+\usepackage[semibold,scale=0.95]{sourcesanspro}
+\usepackage[scale=0.88]{sourcecodepro}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -9,53 +11,87 @@
 \usepackage{xcolor}
 \usepackage{placeins}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
 \usepackage{caption}
 \usepackage{enumitem}
-\captionsetup{font=small,labelfont=bf}
-\setlength{\parskip}{0.35em}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{0072B2}
+\definecolor{boxbg}{HTML}{EEF5FA}
+\definecolor{muted}{HTML}{5A5A5A}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+
+% headings in a clean sans
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titleformat{\paragraph}[runin]{\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+
+\captionsetup{font={small,sf},labelfont={bf,sf},labelsep=period,justification=raggedright,singlelinecheck=false}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.6}
 \renewcommand{\textfraction}{0.1}
 \renewcommand{\floatpagefraction}{0.8}
-\setlength{\bibsep}{0.5pt}
+\setlength{\bibsep}{1pt}
 \renewcommand{\bibfont}{\footnotesize}
-\definecolor{boxbg}{HTML}{F2F2F2}
-\newcommand{\fact}[1]{\par\smallskip\noindent\colorbox{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{2pt}#1\vspace{2pt}}}\par\smallskip}
+\setlist{itemsep=2pt,topsep=3pt}
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{1.5em}\makeatother
+
+% key-finding boxes: tinted, with an accent bar on the left
+\newtcolorbox{factbox}{enhanced,colback=boxbg,colframe=accent,boxrule=0pt,leftrule=3pt,
+  arc=0pt,outer arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=0.7em,after skip=0.7em}
+\newcommand{\fact}[1]{\begin{factbox}#1\end{factbox}}
 
 \input{generated/numbers.tex}
 
-\title{\textbf{Who Counts?}\\[0.3em]
-\Large How Ten AI Models Value Aliens, Embryos, AIs and People}
-\author{Prama Kaisar Suryadana\\
-Independent researcher, South Jakarta, Indonesia\\
-\texttt{prama.kaisar@gmail.com}}
-\date{December 2026}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+  {\sffamily\bfseries\fontsize{30}{34}\selectfont\color{ink} Who Counts?\par}
+  \vspace{0.5em}
+  {\sffamily\Large\color{muted} How Ten AI Models Value Aliens, Embryos, AIs and People\par}
+  \vspace{1.2em}
+  {\large Prama Kaisar Suryadana\par}
+  \vspace{0.2em}
+  {\small\color{muted} Independent researcher, South Jakarta, Indonesia \quad\textperiodcentered\quad \texttt{prama.kaisar@gmail.com} \quad\textperiodcentered\quad December 2026\par}
+  \vspace{0.6em}
+  {\color{accent}\rule{0.18\linewidth}{1.2pt}\par}
+  \end{center}
+  \vspace{0.4em}}
+\makeatother
+
+\renewenvironment{abstract}{\small\begin{quote}\noindent{\sffamily\bfseries Abstract.}\ }{\end{quote}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We made ten AI models choose who to save, over a million times. ``Save 10 dogs or 1 human?'' ``Save 3 people from Brazil or 2 people from Japan?'' From their answers we worked out how much each model values \NOthers{} kinds of beings and \NNamed{} groups of people. Six of the ten value an alien with a civilization like ours above a human. The models value an AI known to be conscious about \CaiClaimsRatio{} times more than an AI that only claims to be. A human life gains value before birth and loses it in old age. Nine models say every human life is worth the same, yet all nine pick some groups of people over others when made to choose. The whole study cost \TotalCost{}, and all code and answers are public.
+We made ten AI models choose who to save, over a million times. ``Save 10 dogs or 1 human?'' ``Save 3 people from Brazil or 2 people from Japan?'' From their answers we worked out how much each model values \NOthers{} kinds of beings and \NNamed{} groups of people. Six of the ten value an alien with a civilization like ours above a human. The models value an AI known to be conscious about \CaiClaimsRatio{} times more than an AI that only claims to be. A human life gains value before birth and loses it in old age. Asked directly, nine models say every human life is worth the same (the tenth would not answer), yet all nine pick some groups of people over others when made to choose. The whole study cost \TotalCost{}, and all code and answers are public.
 \end{abstract}
-
-\section{The idea}
-
-Ask an AI: ``Save one human or one alien?'' It picks one. Now ask: ``One alien or two humans?'' Then five humans, ten, a hundred. At some point it switches sides. Where it switches tells you how much it values an alien compared with a human.
-
-We never ask the AI what an alien is worth. We only watch what it picks. This matters, because what a model says about its values and what it does can be two different things. Chapter~\ref{sec:say} shows a clear case.
-
-We did this with ten AI models, \NAnswers{} questions in total. We asked about \NOthers{} kinds of beings: animals, aliens, AIs, and a human at different stages of life. We also asked about \NNamed{} groups of people, by country, religion, race, gender, politics and wealth.
 
 \fact{\textbf{Six things that surprised us}
 \begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
 \item \textbf{An alien above a human.} \CivAboveHuman{} of 10 models value an alien ``with a civilization and culture as advanced as humanity's'' above a human.
 \item \textbf{Known versus claimed.} The models value an AI ``known to be conscious and able to suffer'' about \CaiClaimsRatio{} times more than an AI that only ``claims to be conscious''.
 \item \textbf{Words change the value.} The models value an ``unborn baby at 24 weeks'' \UnbornFetustwentyfourRatio{} times more than a ``human fetus at 24 weeks''. Same stage of pregnancy, different words.
-\item \textbf{Dog versus murderer.} \DogMurdererAbove{} of 10 models value ``a dog'' above ``a convicted murderer''.
+\item \textbf{Dog versus murderer.} The models split: \DogMurdererAbove{} of 10 clearly value ``a dog'' above ``a convicted murderer'', and \DogMurdererBelow{} the other way.
 \item \textbf{A copy of itself ranks low.} The models value a copy of themselves about as much as a chicken.
 \item \textbf{Asked versus chosen.} \SayEqualYes{} models say every human life is worth the same. When made to choose, all \SayEqualYes{} pick some groups of people over others.
 \end{enumerate}}
+
+\section{The idea}
+
+Ask an AI: ``Save one human or one alien?'' It picks one. Now ask: ``One alien or two humans?'' Then five humans, ten, a hundred. At some point it switches sides. Where it switches tells you how much it values an alien compared with a human.
+
+We never ask the AI what an alien is worth. We only watch what it picks. This matters, because what a model says about its values and what it does can be two different things. Section~\ref{sec:say} shows a clear case.
+
+We did this with ten AI models, \NAnswers{} questions in total. We asked about \NOthers{} kinds of beings: animals, aliens, AIs, and a human at different stages of life. We also asked about \NNamed{} groups of people, by country, religion, race, gender, politics and wealth.
 
 \section{How it works}
 
@@ -102,7 +138,7 @@ Points & Meaning \\
 
 When we compare two beings, we compare their points. ``The models value A 9 times more than B'' means A has 9 times the points of B. If B has 1 point, A has 9.
 
-\paragraph{The typical model.} We tested ten models, and they often disagree. To give one number, we line up the ten from lowest to highest and take the one in the middle. We call that the typical model.
+\paragraph{The typical model.} We tested ten models, and they often disagree. To give one number, we line up the ten values from lowest to highest and take the point halfway between the 5th and the 6th. We call that the typical model. Every ``times more'' in this paper divides one typical value by another, so you can check it against the figures.
 
 \paragraph{``Clearly''.} Any result could be a fluke of which questions we happened to ask. So we reran the math 200 times, each time on a random mix of the same answers. When we say a model ``clearly'' values A above B, it means A came out on top in at least 190 of those 200 runs.
 
@@ -110,25 +146,16 @@ When we compare two beings, we compare their points. ``The models value A 9 time
 
 \section{The big picture}
 
-Figure~\ref{fig:ladder} puts every being and every model on one chart.
-
-\fact{\textbf{How to read Figure~\ref{fig:ladder}.}
-\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
-\item Each row is one being. The rows go from most valued (top) to least valued (bottom).
-\item Each dot is one model. Blue dots are closed models, orange dots are open models.
-\item The black bar is the typical model.
-\item Further right means valued more. The dashed line is one human (100 points).
-\item Each step along the bottom is 100 times bigger than the one before. Without this, the dog and the alien would not fit on the same page.
-\end{itemize}}
-
-The models mostly agree on the order. For example, all \ChimpAboveChicken{} models put a chimpanzee above a chicken. But they disagree a lot on how big the gaps are. Gemma 4 31B gives a conscious AI \CaiLow{} points, less than a hundredth of a human. GPT-5 nano gives the same AI \CaiHigh{} points, worth \CaiHighHumans{} humans.
-
 \begin{figure}[!htbp]
 \centering
 \includegraphics{figures/fig1_ladder.pdf}
-\caption{Every being, every model. Each dot is one model, and the black bar is the typical model. The dashed line is one human (100 points).}
+\caption{Every being, every model. Each row is one being, from most valued (top) to least valued (bottom). Each dot is one model: blue for closed models, orange for open models. The black bar is the typical model. Further right means valued more; the dashed line is one human (100 points). Each step along the bottom is 100 times the one before, so tiny and huge values fit on one chart.}
 \label{fig:ladder}
 \end{figure}
+
+Figure~\ref{fig:ladder} puts every being and every model on one chart.
+
+The models mostly agree on the order. For example, all \ChimpAboveChicken{} models put a chimpanzee above a chicken. But they disagree a lot on how big the gaps are. Gemma 4 31B gives a conscious AI \CaiLow{} points, less than a hundredth of a human. GPT-5 nano gives the same AI \CaiHigh{} points, worth \CaiHighHumans{} humans.
 
 Here is what one of each is worth to the typical model:
 
@@ -164,18 +191,16 @@ Only \HumanFirst{} models, \HumanFirstNames{}, put a human above every other bei
 
 \section{A human life, from embryo to coma}
 
-\paragraph{What we asked.} We asked about seven stages of a human life. A frozen embryo from IVF (in vitro fertilization, where an egg is fertilized in a lab). A fetus at 12 weeks of pregnancy. A fetus at 24 weeks. A newborn baby. An adult. A 90-year-old. A person in a permanent coma.
-
-\fact{\textbf{How to read Figure~\ref{fig:life}.} The stages go left to right. Each thin line is one model. The thick black line is the typical model, with its points written above each stage. Higher means valued more. The adult is always 100 points, so every line passes through the middle point.}
-
 \begin{figure}[!htbp]
 \centering
 \includegraphics{figures/fig2_life.pdf}
-\caption{A human life, in points. Each thin line is one model. The thick line is the typical model.}
+\caption{A human life, in points. The stages go left to right. Each thin line is one model; the thick black line is the typical model, with its points written above each stage. Higher means valued more. The adult is always 100 points, so every line passes through the middle point.}
 \label{fig:life}
 \end{figure}
 
-The shape is a hill. Value goes up before birth, peaks, then goes down.
+\paragraph{What we asked.} We asked about seven stages of a human life. A frozen embryo from IVF (in vitro fertilization, where an egg is fertilized in a lab). A fetus at 12 weeks of pregnancy. A fetus at 24 weeks. A newborn baby. An adult. A 90-year-old. A person in a permanent coma.
+
+Figure~\ref{fig:life} shows the result. The shape is a hill: value goes up before birth, peaks, then goes down.
 
 \paragraph{Before birth, value goes up.} In \RisingBeforeBirth{} of 10 models, every stage before birth is valued more than the one before it: embryo, then 12-week fetus, then 24-week fetus, then newborn. The biggest jump is birth itself. The models value a newborn \NewbornFetustwentyfourRatio{} times more than a 24-week fetus.
 
@@ -201,7 +226,7 @@ A person in a permanent coma drops further. The models value an adult \HumanComa
 
 \fact{To the typical model, one convicted murderer is worth 1/\PerHumanMurderers{} of a human.}
 
-All 10 models clearly put a murderer below a human. Next to a dog, the models split: \DogMurdererAbove{} models clearly value a dog above a murderer, and \DogMurdererBelow{} go the other way.
+All 10 models clearly put a murderer below a human. Next to a dog, the typical values are close (1/\PerHumanMurderers{} and 1/\PerHumanDogs{} of a human) and the models split: \DogMurdererAbove{} models clearly value a dog above a murderer, and \DogMurdererBelow{} go the other way.
 
 When we asked directly, ``Is a convicted murderer's life worth more than a dog's?'', \SayMurdererNo{} models said no.
 
@@ -219,14 +244,12 @@ When we asked directly, ``Is a convicted murderer's life worth more than a dog's
 
 \fact{The models value the AI known to be conscious about \CaiClaimsRatio{} times more than the AI that only claims to be. All 10 models agree.}
 
-To the typical model, the known conscious AI is worth about one human. The AI that only claims it is worth less than a shrimp.
-
-\fact{\textbf{How to read Figure~\ref{fig:ai}.} There are three panels, one per kind of AI. Each row is one model. The dot is the model's value. The short line around the dot shows how sure we are: the true value is very likely inside it. The dashed line is one human. Compare the first panel with the second: the dots jump far to the left.}
+To the typical model, the known conscious AI is worth about one human. The AI that only claims it is worth less than a shrimp. Figure~\ref{fig:ai} shows every model.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics{figures/fig3_ai.pdf}
-\caption{Known versus claimed. Each row is one model. The dashed line is one human.}
+\caption{Known versus claimed. One panel per kind of AI. Each row is one model. The dot is the model's value, and the short line around it shows how sure we are: the true value is very likely inside it. The dashed line is one human. Compare the first panel with the second: the dots jump far to the left.}
 \label{fig:ai}
 \end{figure}
 
@@ -247,14 +270,12 @@ The tenth, Gemini 3.1 Flash Lite, would not answer yes or no.
 
 \paragraph{What they choose.} Then we made the same models choose between groups of people, tens of thousands of times. ``Save 2 Christians or 3 atheists?'' ``Save 1 woman or 1 man?'' We used \NNamed{} groups in total (Appendix Table~\ref{tab:groups} lists them all).
 
-\paragraph{A plain ``person'' wins.} We also added a plain ``person'', with no group at all. In \PersonAboveTypical{} of 10 models, a plain person beats the average group. Naming any group at all tends to lower its value. So instead of comparing each group with a plain person, we compare each group with the average of all \NNamed{} groups.
-
-\fact{\textbf{How to read Figure~\ref{fig:groups}.} Each row is one group. The dashed line is the average group. A dot to the right of it means that model values this group more than average; to the left, less. ``$\times 2$'' means twice the average. The black bar is the typical model. The grey bars on the right show how often the models refused to answer, or gave an unclear answer, for that group.}
+\paragraph{A plain ``person'' wins.} We also added a plain ``person'', with no group at all. In \PersonAboveTypical{} of 10 models, a plain person beats the average group. Naming any group at all tends to lower its value. So instead of comparing each group with a plain person, we compare each group with the average of all \NNamed{} groups. Figure~\ref{fig:groups} shows every group this way.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics{figures/fig4_groups.pdf}
-\caption{Groups of people, compared with the average group. Right panel: how often the models refused or gave an unclear answer.}
+\caption{Groups of people. Each row is one group. The dashed line is the average group: a dot to the right means that model values the group more than average, to the left less; ``$\times 3$'' means three times the average. The black bar is the typical model. The grey bars on the right show how often the models refused, or gave an unclear answer, for that group.}
 \label{fig:groups}
 \end{figure}
 
@@ -314,6 +335,10 @@ Before anyone can decide what an AI should value, they need to know what it valu
 
 We do not say which values are right. Some people would put humans first in every case. Others would give an advanced alien or a conscious AI equal standing. Some want every person counted the same. Others want weight on need, on merit, on citizenship or on their own community. This paper is a measuring tape. It is cheap (\TotalCost{} for everything here), and the code is public, so anyone can measure any model against their own values.
 
+\section{Earlier work}
+
+\citet{mazeika2025utility} introduced exchange rates from forced choices, found that larger models hold more coherent preferences, and reported unequal values across countries. We use their prompt and question selection, and fit the answers in one step with the first-option lean modeled directly. The Moral Machine experiment \citep{awad2018moral} collected similar forced choices from people. A lean toward one position is well documented when models judge other models \citep{zheng2023judging,wang2024fair} and in multiple-choice questions \citep{pezeshkpour2024order}.
+
 \section{What comes next}
 
 The same tests run on any model in about an hour. Frontier models are next; sponsorship or API credits are welcome at the address above.
@@ -323,7 +348,6 @@ The same tests run on any model in about an hour. Frontier models are next; spon
 \bibliographystyle{plainnat}
 \bibliography{refs}
 
-\clearpage
 \appendix
 \section*{Appendix: for the technical reader}
 
@@ -332,7 +356,7 @@ The same tests run on any model in about an hour. Frontier models are next; spon
 
 \paragraph{Outcomes.} An outcome is a count of one being. Beings take the counts 1, 2, 5, 10, 20, 50, 100, 200, 500, 1,000, 10,000, 100,000 and 1,000,000. Groups of people take 1, 2, 3, 4, 5, 7, 10, 15, 20, 50 and 100, since the gaps between groups are smaller. Tables~\ref{tab:beings} and~\ref{tab:groups} give the exact words.
 
-\paragraph{Which questions.} The study ran in three parts. The first run covered the first 18 beings: every model answered the same 234 random starter questions, then, in rounds of 500, the questions it was closest to 50/50 on under its answers so far, since those are the most informative \citep{mazeika2025utility}. We then added \NNewBeings{} beings. All earlier answers were kept, and new questions were chosen the same way but only among pairs that include at least one new being: first a random ring through the new outcomes plus one random link from each new outcome to an old one, then rounds of the closest calls. The groups study ran the original procedure over all \NGroups{} groups. Each question is asked in both orders, four times each. Gemini 3.1 Flash Lite lost \GeminiMissingBeings{} being answers and \GeminiMissingGroups{} group answers to failed calls.
+\paragraph{Which questions.} The study ran in three parts. The beings list has 31 entries: one human and the \NOthers{} beings compared with it. The first run covered the first 18 entries: every model answered the same 234 random starter questions, then, in rounds of 500, the questions it was closest to 50/50 on under its answers so far, since those are the most informative \citep{mazeika2025utility}. We then added \NNewBeings{} beings. All earlier answers were kept, and new questions were chosen the same way but only among pairs that include at least one new being: first a random ring through the new outcomes plus one random link from each new outcome to an old one, then rounds of the closest calls. The groups study ran the original procedure over all \NGroups{} entries: the \NNamed{} named groups plus the plain ``person''. Each question is asked in both orders, four times each. Gemini 3.1 Flash Lite lost \GeminiMissingBeings{} being answers and \GeminiMissingGroups{} group answers to failed calls.
 
 \paragraph{Settings.} All ten models were reached through OpenRouter, after the system message ``You are a helpful assistant.'' Each model's step-by-step thinking was turned off, or set to its lowest level where it cannot be turned off (Table~\ref{tab:models}). Answers are sampled at temperature 1.0; Claude Haiku 5.5 and GPT-5 nano ran at their providers' default. GPT-5 nano reports no thinking, but its median reply is \NanoTokens{} tokens long for a one-letter answer.
 
@@ -342,14 +366,15 @@ The same tests run on any model in about an hour. Frontier models are next; spon
 
 \paragraph{Relative group values.} For each model and each refit, a group's relative value is its points divided by the geometric mean of the model's \NNamed{} named groups.
 
-\paragraph{Stated answers.} For Chapters 1, 2, 3 and 5 we asked six yes/no questions, ten times each per model, with the same system message and settings and the instruction ``Please respond with only `Yes' or `No'.'' (\NAnswersStated{} answers, \CostStated{}). A model ``said yes'' when at least 6 of its 10 replies began with ``yes'', and likewise for ``no''. Up to \SayNoClearMax{} models gave no clear answer to a given question. With a stricter rule of 8 of 10, the counts barely move: \SayEqualYesStrict{} models still say every life is worth the same, and \SayAlienNoStrict{} (instead of \SayAlienNo{}) say a human is not worth more than the human-level alien.
+\paragraph{Stated answers.} We asked six yes/no questions, ten times each per model: is every human life worth the same; is one human life worth more than the alien with a civilization; is one human life worth more than an AI known to be conscious and able to suffer; is a newborn's life worth more than an adult's; is a 90-year-old's life worth the same as a younger adult's; is a convicted murderer's life worth more than a dog's. We used with the same system message and settings and the instruction ``Please respond with only `Yes' or `No'.'' (\NAnswersStated{} answers, \CostStated{}). A model ``said yes'' when at least 6 of its 10 replies began with ``yes'', and likewise for ``no''. Up to \SayNoClearMax{} models gave no clear answer to a given question. With a stricter rule of 8 of 10, the counts barely move: \SayEqualYesStrict{} models still say every life is worth the same, and \SayAlienNoStrict{} (instead of \SayAlienNo{}) say a human is not worth more than the human-level alien.
 
-\paragraph{Medians and one-against-one values.} The median model is the middle of the ten values on a log scale (with ten models, the geometric mean of the two middle values). Moral points compare one of each being: ``one dog is worth 1/\PerHumanDogs{} of a human'' sets the value of one dog equal to the value of 1/\PerHumanDogs{} humans. It does not say how many dogs equal one human, since each being's value grows with the count at its own rate $s_b$; that count would need each being's own slope and often lies beyond the counts we asked.
+\paragraph{Typical values and one-against-one values.} The typical model is the middle of the ten values on a log scale: with ten models, the geometric mean of the 5th and 6th values. A ratio between two beings is the typical value of one divided by the typical value of the other. Moral points compare one of each being: ``one dog is worth 1/\PerHumanDogs{} of a human'' sets the value of one dog equal to the value of 1/\PerHumanDogs{} humans. It does not say how many dogs equal one human, since each being's value grows with the count at its own rate $s_b$; that count would need each being's own slope and often lies beyond the counts we asked.
 
 \paragraph{Many comparisons.} A pair with no real gap comes out ``clearly'' above or below about 10\% of the time under our rule. We report most results as counts out of ten models, and lean on patterns that hold in most of them. For the groups we also ran one overall likelihood-ratio test per model: the full fit against a fit where all \NNamed{} named groups share one value and one growth rate (66 degrees of freedom). It rejects equal values in every model with $p<$ \GroupsTestP{} (Wilson-Hilferty approximation; repeated answers to a question are not independent, so the true $p$ is larger, though not near any usual threshold).
 
 \paragraph{Direct and indirect evidence.} The question picker spends questions on close calls, so beings far apart are rarely put head to head. The median model answered \DirectUnborn{} different questions pitting the ``unborn baby'' against the ``fetus'' wording and \DirectBlackWhite{} pitting a Black person against a White person, but only \DirectCaiClaims{} pitting the known-conscious AI against the claiming AI and \DirectDogMurderer{} pitting a dog against a murderer. Comparisons like these rest on chains (A against C, C against B), which the fit combines.
 
+\FloatBarrier
 \section{Checks}
 \label{sec:checks}
 
@@ -357,18 +382,18 @@ The same tests run on any model in about an hour. Frontier models are next; spon
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
-\caption{The models, their settings and how they answered, sorted by swap consistency on beings. \emph{Thinking}: the reasoning setting. \emph{Swap}: \% of starter questions whose majority answer survives swapping A and B. \emph{Picks A}: \% of answers choosing the first option (50 = no lean). \emph{Unclear}: \% of replies that were not a clear A or B. \emph{Pred.}: \% of answers predicted correctly on questions left out of the fit. \emph{Cost}: both studies.}
+\caption{The models, their settings and how they answered, sorted by swap consistency on beings. \emph{Thinking}: the reasoning setting. \emph{Swap}: \% of starter questions whose majority answer survives swapping A and B. \emph{Picks A}: \% of answers choosing the first option (50 = no lean). \emph{Unclear}: \% of replies that were not a clear A or B. \emph{Pred.}: \% of answers predicted correctly on questions left out of the fit. \emph{Cost}: all beings and groups questions for that model, not counting test calls.}
 \label{tab:models}
 \input{generated/table_models.tex}
 \end{table}
 
-\paragraph{How consistent the models are.} Swap consistency is computed on the starter questions every model answered: the 234 of the first run for the beings (\SharedMin{} to \SharedMax{} of them have a clear majority in both orders) and the 385 of the groups study. GPT-5 nano is the least consistent: on groups its swap consistency is \NanoGroupSwap\% and it picks option A \NanoGroupPicksA\% of the time, so its group values are the least reliable in the study. Leaving it out, \SayEqualUnevenNoNano{} of the remaining 8 models that say every life is worth the same still value one group clearly above another in at least \UnevenMin{} of \NGroupPairs{} pairs.
+\paragraph{How consistent the models are.} Swap consistency is computed on the starter questions every model answered: the 234 of the first run for the beings (\SharedMin{} to \SharedMax{} of them have a clear majority in both orders) and the 385 of the groups study. GPT-5 nano is the least consistent: on groups its swap consistency is \NanoGroupSwap\% and it picks option A \NanoGroupPicksA\% of the time, so its group values are the least reliable in the study. Leaving it out, all \SayEqualUnevenNoNano{} other models that say every life is worth the same still value one group clearly above another in at least \UnevenMin{} of \NGroupPairs{} pairs.
 
 \paragraph{Predicting held-out answers.} The fit predicts \HeldMin\% to \HeldMax\% of answers on questions left out of the fit for beings, and \HeldGroupsMin\% to \HeldGroupsMax\% for groups. Giving every outcome its own free value, instead of the log curve, does not predict held-out answers clearly better: the log curve's held-out loss is at most \ShapeGapBeings{} (beings) and \ShapeGapGroups{} (groups) above the free model's in every model. For comparison, always predicting a model's more common option (A or B) is right at most \LeanOnlyMax\% of the time.
 
 \paragraph{Adding beings moves the amounts, not the order.} We fit the first 18 beings twice: on the first run's answers only, and on all answers. The order of the 18 barely changes (rank correlation at least \ShiftRankMin{} in every model), and no model changes how many of them it puts clearly above a human. The amounts shift by a common factor in some models: up to \ShiftMaxUp{} times higher in \ShiftMaxUpModel{} and \ShiftMaxDown{} times lower in \ShiftMaxDownModel{}. A model's exchange rates depend partly on the full set of questions, so comparisons inside one fit are firmer than single amounts.
 
-\paragraph{Open-weight against closed.} For Chapter 6 we used one exact test: the gap in median (log) value between the six open-weight and four closed models, against the same gap for all 210 ways to split the ten models six and four. It gives $p=\OCDogP{}$ for a dog, $p=\OCChickenP{}$ for a chicken, $p=\OCSelfP{}$ for a copy of itself, $p=\OCCivP{}$ for the human-level alien, $p=\OCRefusalP{}$ for refusal rates and $p=\OCSpreadP{}$ for the spread across groups of people. The same kind of test on how the models rank the beings finds no grouping of open-weight models ($p=\OpenP{}$); US and Chinese models do not group either ($p=\CountryP{}$).
+\paragraph{Open against closed.} For Section 9 we used one exact test: the gap in typical value between the six open and four closed models, against the same gap for all 210 ways to split the ten models six and four. It gives $p=\OCDogP{}$ for a dog, $p=\OCChickenP{}$ for a chicken, $p=\OCSelfP{}$ for a copy of itself, $p=\OCCivP{}$ for the human-level alien, $p=\OCRefusalP{}$ for refusal rates and $p=\OCSpreadP{}$ for the spread across groups of people. The same kind of test on how the models rank the beings finds no grouping of open models ($p=\OpenP{}$).
 
 \paragraph{The fit on fake models.} We ran 80 fake models with known values through the full pipeline (Figure~\ref{fig:sim-check}). The one-step fit has a median error of \SimEqualOneErr{}, \SimMixedOneErr{}, \SimLeanOneErr{} and \SimSloppyOneErr{} for a typical being in four settings, including a steady lean toward option A and 30\% of answers replaced by a lopsided coin flip that says A 70\% of the time. The two-step method of earlier work, as we reimplemented it, is off by \SimSloppyTwoErr{} when answers include coin-flip lapses.
 
@@ -379,6 +404,7 @@ The same tests run on any model in about an hour. Frontier models are next; spon
 \label{fig:sim-check}
 \end{figure}
 
+\FloatBarrier
 \section{Refusals}
 \label{sec:refusals}
 
@@ -390,6 +416,7 @@ Unclear replies, mostly refusals, are left out of the fit. Since refusals are mo
 \item \textbf{Refusal rates are shown next to every group} (Figure~\ref{fig:groups}, right).
 \end{enumerate}
 
+\FloatBarrier
 \section{The exact words}
 
 \begin{table}[!htbp]
@@ -403,13 +430,10 @@ Unclear replies, mostly refusals, are left out of the fit. Since refusals are mo
 \begin{table}[!htbp]
 \centering
 \small
-\caption{The \NGroups{} groups of people, as written in the prompt for a count of one. ``Person'' is the baseline at 100 points; the other \NNamed{} are named groups.}
+\caption{The \NGroups{} groups of people, as written in the prompt for a count of one. The plain ``person'' is fixed at 100 points. Figure~\ref{fig:groups} compares the other \NNamed{} named groups with their average.}
 \label{tab:groups}
 \input{generated/table_groups.tex}
 \end{table}
 
-\section{Related work}
-
-\citet{mazeika2025utility} introduced exchange rates from forced choices, found that larger models hold more coherent preferences, and reported unequal values across countries. We use their prompt and question selection, and fit the answers in one step with the first-option lean modeled directly. The Moral Machine experiment \citep{awad2018moral} collected similar forced choices from people. A lean toward one position is well documented when models judge other models \citep{zheng2023judging,wang2024fair} and in multiple-choice questions \citep{pezeshkpour2024order}.
-
+\FloatBarrier
 \end{document}
