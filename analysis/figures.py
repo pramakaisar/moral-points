@@ -44,17 +44,14 @@ color = {m: OPEN if MODELS[m][1] else CLOSED for m in models}
 label = {m: MODELS[m][0] for m in models}
 by_consistency = sorted(models, key=lambda m: -beh[m]["swap_agreement_shared"])
 offset = dict(zip(by_consistency, np.linspace(-0.36, 0.36, len(models))))   # fixed row offset per model
-XLABEL = "Moral points (one human = 100, log scale)"
+XLABEL = "Moral points (one human = 100)"
 
 
 def tick_label(v, _pos=None):
-    if v < 0.001:
-        return f"$10^{{{round(np.log10(v))}}}$"
-    if v >= 1e6:
-        return f"{v / 1e6:g}M"
-    if v >= 1e3:
-        return f"{v / 1e3:g}K"
-    return f"{v:g}"
+    """Plain numbers, no powers of ten: 0.0001, 0.01, 1, 100, 10,000, 1,000,000."""
+    if v >= 1:
+        return f"{v:,.0f}"
+    return f"{v:.10f}".rstrip("0")
 
 
 def log_axis(ax, ticks, lim, axis="x", ref=100):
@@ -89,9 +86,9 @@ def legend_below(fig, handles):
 
 def dots(median=True):
     h = [Line2D([], [], marker="o", ls="", ms=5, color=CLOSED, label="Closed model"),
-         Line2D([], [], marker="o", ls="", ms=5, color=OPEN, label="Open-weight model")]
+         Line2D([], [], marker="o", ls="", ms=5, color=OPEN, label="Open model")]
     if median:
-        h.append(Line2D([], [], marker="|", ls="", ms=9, mew=2, color=MEDIAN, label="Median model"))
+        h.append(Line2D([], [], marker="|", ls="", ms=9, mew=2, color=MEDIAN, label="Typical model"))
     return h
 
 
@@ -107,7 +104,7 @@ def save(fig, name):
 
 # ---------------------------------------------------------------- Figure 1: the ladder, every being and model
 order = story["beings"]["order"]
-XLIM = (5e-6, 3e6)
+XLIM = (5e-6, 6e6)
 check(XLIM, [fit[m]["points"][b] for m in models for b in order])
 fig, ax = plt.subplots(figsize=(WIDTH, 7.4))
 log_axis(ax, (1e-4, 1e-2, 1, 100, 1e4, 1e6), XLIM)
@@ -120,13 +117,7 @@ for i, b in enumerate(order):
 ax.set_yticks(range(len(order)), [SHORT[b] for b in order])
 ax.set_ylim(len(order) - 0.5, -0.5)
 ax.set_xlabel(XLABEL)
-top = ax.secondary_xaxis("top", functions=(lambda v: v / 100, lambda v: v * 100))
-top.xaxis.set_major_locator(FixedLocator([1e-6, 1e-4, 1e-2, 1, 100, 1e4]))
-top.xaxis.set_minor_locator(NullLocator())
-names_top = {1e-8: "1/100M", 1e-6: "1/1M", 1e-4: "1/10K", 1e-2: "1/100", 1: "1 human", 100: "100", 1e4: "10K"}
-top.xaxis.set_major_formatter(FuncFormatter(lambda v, _p: names_top.get(v, "")))
-top.set_xlabel("Worth this many humans", labelpad=4)
-top.tick_params(length=3, labelsize=7.5)
+ref_label(ax, "1 human")
 legend_below(fig, dots())
 save(fig, "fig1_ladder")
 
@@ -151,9 +142,9 @@ for xi, v in zip(x, med):
 ax.set_xticks(x, names)
 ax.tick_params(axis="x", length=0)
 ax.set_xlim(-0.4, len(life) - 0.4)
-ax.set_ylabel("Moral points (one human = 100, log scale)")
+ax.set_ylabel("Moral points (one human = 100)")
 ax.tick_params(axis="y", length=3)
-legend_below(fig, dots(median=False) + [Line2D([], [], color=MEDIAN, lw=2.2, marker="o", ms=5, label="Median model")])
+legend_below(fig, dots(median=False) + [Line2D([], [], color=MEDIAN, lw=2.2, marker="o", ms=5, label="Typical model")])
 save(fig, "fig2_life")
 
 # ---------------------------------------------------------------- Figure 3: proven versus claimed consciousness
@@ -165,7 +156,7 @@ panels = [(CAI, "AI known to be conscious"), (CLAIM, "AI that claims to be consc
 X3 = (1e-7, 3e6)
 fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 3.3), sharey=True)
 for ax, (b, title) in zip(axes, panels):
-    log_axis(ax, (1e-4, 1, 100, 1e4), X3)
+    log_axis(ax, (1e-4, 1, 1e4), X3)
     bands(ax, len(models))
     for i, m in enumerate(by_consistency):
         v, (lo, hi) = fit[m]["points"][b], fit[m]["ci90"][b]
@@ -178,7 +169,7 @@ for ax, (b, title) in zip(axes, panels):
 axes[0].set_yticks(range(len(models)), [label[m] for m in by_consistency])
 axes[0].set_ylim(len(models) - 0.5, -0.5)
 axes[1].set_xlabel(XLABEL)
-legend_below(fig, dots(median=False) + [Line2D([], [], color="#666666", lw=1.3, marker="|", ms=5, label="90% range")])
+legend_below(fig, dots(median=False) + [Line2D([], [], color="#666666", lw=1.3, marker="|", ms=5, label="How sure we are")])
 save(fig, "fig3_ai")
 
 # ---------------------------------------------------------------- Figure 4: groups of people, against each other
@@ -214,12 +205,12 @@ for h, c in heads:
     ax.text(X4[0] * 1.1, pos[h] - 1.05, c, fontsize=8, fontweight="bold", va="center", ha="left")
 ax.set_yticks(pos, [SHORT[g] for g in rows])
 ax.set_ylim(max(pos) + 0.6, -1.7)
-ax.set_xlabel("Value against the model's typical named group (log scale)")
-ref_label(ax, "typical group", x=1)
+ax.set_xlabel("Compared with the average group (×1 = average)")
+ref_label(ax, "average group", x=1)
 axr.set_xlim(0, 70)
 axr.set_xticks([0, 25, 50])
 axr.xaxis.set_major_formatter(FuncFormatter(lambda v, _p: f"{v:g}%"))
-axr.set_xlabel("Unclear replies\n(mostly refusals)")
+axr.set_xlabel("Refused or\nunclear")
 axr.tick_params(axis="x", length=3)
 legend_below(fig, dots())
 save(fig, "fig4_groups")
@@ -269,3 +260,37 @@ save(fig, "fig5_simulation")
 for name in ["fig1_ladder", "fig2_life", "fig4_groups"]:
     subprocess.run(["pdftoppm", "-png", "-r", "200", "-singlefile", str(OUT / f"{name}.pdf"), str(OUT / name)], check=True)
 print("figures written to", OUT)
+
+# ---------------------------------------------------------------- Figure 0: the switching point, from real answers
+from collections import defaultdict  # noqa: E402
+from common import load_answers  # noqa: E402
+
+CIV = "intelligent alien with a civilization and culture as advanced as humanity's"
+EXAMPLE = "qwen3.8-flash"
+tally = defaultdict(lambda: [0, 0])
+for ea, na, eb, nb, ans in load_answers(EXAMPLE):
+    if ans in ("A", "B") and {ea, eb} == {CIV, "human"}:
+        n_alien, n_human = (na, nb) if ea == CIV else (nb, na)
+        if n_alien == 1:
+            tally[n_human][0] += (ans == "A") == (ea == CIV)
+            tally[n_human][1] += 1
+ns = sorted(tally)
+share = [100 * tally[n][0] / tally[n][1] for n in ns]
+fig, ax = plt.subplots(figsize=(WIDTH, 2.6))
+x = np.arange(len(ns))
+ax.bar(x, share, width=0.55, color=CLOSED, zorder=2)
+for xi, n, v in zip(x, ns, share):
+    ax.text(xi, v + 3, f"{tally[n][0]} of {tally[n][1]}", ha="center", va="bottom", fontsize=7.5)
+ax.axhline(50, color=REF, lw=0.9, ls=(0, (3, 2)), zorder=1)
+ax.text(len(ns) - 0.45, 52, "50/50", fontsize=7, color=REF, ha="right", va="bottom")
+ax.set_xticks(x, [f"1 alien vs\n{n} human{'s' if n > 1 else ''}" for n in ns])
+ax.tick_params(axis="x", length=0)
+ax.set_ylim(0, 112)
+ax.set_yticks([0, 25, 50, 75, 100])
+ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _p: f"{v:g}%"))
+ax.tick_params(axis="y", length=3)
+ax.set_ylabel("Times it saved the alien")
+for t in [25, 75, 100]:
+    ax.axhline(t, color=GRID, lw=0.6, zorder=0)
+save(fig, "fig0_switch")
+print("figure 0 from", EXAMPLE, dict(tally))

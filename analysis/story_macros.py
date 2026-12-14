@@ -32,9 +32,12 @@ def story_macros(fit, fitg, st, rob, cmp_, beh, behg, pts, times, count, pct):
         M(key + "AboveHuman", str(vs[b]["above"]))
         M(key + "BelowHuman", str(vs[b]["below"]))
         M(key + "Median", pts(vs[b]["median_points"]))
+    M("QwenCivHumans", f"{fit['qwen3.8-flash']['points'][HUMAN_LEVEL] / 100:.1f}")
     M("CivMedianHumans", f"{vs[HUMAN_LEVEL]['median_points'] / 100:.1f}")
     M("CaiLow", pts(min(fit[m]["points"][CAI] for m in models)))
     M("CaiHigh", pts(max(fit[m]["points"][CAI] for m in models)))
+    M("CaiHighHumans", f"{round(max(fit[m]['points'][CAI] for m in models) / 100, -2):,.0f}")
+    M("ChimpAboveChicken", str(sum(fit[m]["points"]["chimpanzee"] > fit[m]["points"]["chicken"] for m in models)))
     M("CaiLowModel", MODELS[min(models, key=lambda m: fit[m]["points"][CAI])][0])
     M("CaiHighModel", MODELS[max(models, key=lambda m: fit[m]["points"][CAI])][0])
     allbelow = [m for m in models if all(fit[m]["ci90"][b][1] < 100 for b in vs)]
