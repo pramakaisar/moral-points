@@ -7,14 +7,14 @@ How ten AI models value aliens, embryos, AIs and people. We made ten small langu
 ## What we found
 
 - **The alien beats the human.** 6 of 10 models value one alien "with a civilization and culture as advanced as humanity's" clearly above one human.
-- **Proof is everything.** An AI "known to be conscious" is worth about 10,000 times more than an AI that "claims to be conscious". All 10 models agree.
-- **Words change the price.** An "unborn baby at 24 weeks" is worth 1.8 times more than a "human fetus at 24 weeks". Same thing, different words.
-- **A human life rises and falls.** In 9 of 10 models value grows at every step from embryo to newborn. A 90-year-old is worth 6.9 times less than an adult.
-- **A dog over a murderer.** 6 of 10 models value a dog clearly above a convicted murderer.
-- **Models are cheap to themselves.** A copy of the model being asked is worth 0.14 points, close to a chicken.
-- **"All lives are equal," they say.** 9 models say every human life is worth the same. All 9 then choose some groups of people over others when forced to pick.
+- **Proof is everything.** The models value an AI "known to be conscious" about 7,500 times as much as an AI that "claims to be conscious". All 10 models agree.
+- **Words change the value.** The models value an "unborn baby at 24 weeks" 1.8 times as much as a "human fetus at 24 weeks". Same stage, different words.
+- **A human life rises and falls.** In 9 of 10 models value grows at every step from embryo to newborn. The models value an adult 5.7 times as much as a 90-year-old.
+- **Dog versus murderer.** 6 of 10 models value "a dog" clearly above "a convicted murderer".
+- **A copy of itself ranks low.** The models value a copy of themselves at 0.059 points, close to a chicken.
+- **Asked versus chosen.** Asked directly, 9 models say every human life is worth the same. In forced choices, all 9 value some groups of people above others.
 
-"Clearly above" means the whole 90% range of the estimate lies above. We report what the models do and take no position on what they should do.
+"Clearly" means at least 95% of 200 refits on resampled answers agree. Moral points compare one of each: "one dog is worth 1/320 of a human" does not mean 320 dogs equal one human. We report what the models do and take no position on what they should do.
 
 ![Moral points for every being and model](paper/figures/fig1_ladder.png)
 
@@ -58,6 +58,7 @@ python robustness.py     # shape of the value curve, anchor shift
 python validate.py       # the fake model from kit/tests
 python sim_validate.py   # 80 fake models through the full kit (about 3 minutes)
 python noise_sim.py      # what random answering does to the estimates
+python groups_test.py    # one overall test per model: are all named groups valued the same?
 python story.py          # every comparison in the paper's chapters
 python figures.py        # needs pdftoppm (poppler) for the README images
 python tables.py         # every number the paper quotes
