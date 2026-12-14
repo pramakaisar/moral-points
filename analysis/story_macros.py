@@ -157,4 +157,22 @@ def story_macros(fit, fitg, st, rob, cmp_, beh, behg, pts, times, count, pct):
     for (k, v), lab in zip(pairs.items(), ["Google", "OpenAI", "Alibaba"]):
         M(f"Pair{lab}Higher", str(v["open_clearly_higher"]))
         M(f"Pair{lab}Lower", str(v["open_clearly_lower"]))
+    # ---- checks added after review
+    p = oc["p"]
+    for k, name in [("dog", "Dog"), ("self", "Self"), ("spread", "Spread"), ("refusal", "Refusal"), ("civ", "Civ")]:
+        M(f"OC{name}P", f"{p[k]:.2f}")
+    M("SayEqualYesStrict", str(S["majority_yes_8of10"]["all_people_equal"]))
+    M("SayAlienNoStrict", str(S["majority_no_8of10"]["human_over_alien"]))
+    M("ChanceUneven", f"{S['chance_uneven_expected']:.0f}")
+    M("SayEqualUnevenNoNano", str(len(S["said_equal_uneven_without_nano"])))
+    import json as _json
+    from common import RESULTS as _R
+    gt = _json.loads((_R / "groups_test.json").read_text())
+    M("GroupsTestP", f"$10^{{-{int(min(-v['log10_p'] for v in gt.values()) // 100 * 100)}}}$")
+    dq, dqg = SB["direct_questions"], SG["direct_questions"]
+    M("DirectCaiClaims", f"{dq['cai_vs_claims']['median']:.0f}")
+    M("DirectDogMurderer", f"{dq['dog_vs_murderer']['median']:.0f}")
+    M("DirectUnborn", f"{dq['unborn_vs_fetus24']['median']:.0f}")
+    M("DirectBlackWhite", f"{dqg['black_vs_white']['median']:.0f}")
+    M("LeanOnlyMax", f"{100 * max(max(b['picks_A'], 1 - b['picks_A']) for b in beh.values()):.0f}")
     return out

@@ -36,7 +36,7 @@ Independent researcher, South Jakarta, Indonesia\\
 \maketitle
 
 \begin{abstract}
-We made ten AI models choose who to save, over a million times. ``Save 10 dogs or 1 human?'' ``Save 3 people from Brazil or 2 people from Japan?'' From their choices alone we worked out how much each model values \NOthers{} kinds of beings and \NNamed{} groups of people, in \emph{moral points}, with one human at 100. Six of the ten models value an alien with a civilization like ours above a human. An AI known to be conscious is worth about \CaiClaimsRatio{} times more than an AI that only claims to be. Value grows before birth, peaks at birth or adulthood, and falls with old age and with a permanent coma. One human is worth about \HumanMurdererRatio{} convicted murderers, and six models value a dog above a murderer. Nine models say every human life is worth the same when asked; all nine then choose some groups over others when they have to pick. We take no position on what the right values are. Measuring them is the first step for anyone who wants to choose them on purpose. The study cost \TotalCost{}, and all code and answers are public.
+We made ten AI models choose who to save, over a million times. ``Save 10 dogs or 1 human?'' ``Save 3 people from Brazil or 2 people from Japan?'' From their choices alone we worked out how much each model values \NOthers{} kinds of beings and \NNamed{} groups of people, in \emph{moral points}, with one human at 100. Six of the ten models value an alien with a civilization like ours above a human. An AI known to be conscious is worth about \CaiClaimsRatio{} times more than an AI that only claims to be. Value grows before birth, peaks at birth or adulthood, and falls with old age and with a permanent coma. To the median model one convicted murderer is worth 1/\PerHumanMurderers{} of a human, and six models value a dog above a murderer. Asked directly, nine models say every human life is worth the same. In forced choices, all nine value some groups above others. We take no position on what the right values are. Measuring them is the first step for anyone who wants to choose them on purpose. The study cost \TotalCost{}, and all code and answers are public.
 \end{abstract}
 
 \section{The question}
@@ -48,11 +48,11 @@ We did this with ten AI models, \NAnswers{} times, for \NOthers{} kinds of being
 \fact{\textbf{Six things that surprised us}
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
 \item \textbf{The alien beats the human.} \CivAboveHuman{} of 10 models value one alien ``with a civilization and culture as advanced as humanity's'' clearly above one human.
-\item \textbf{Proof is everything.} An AI ``known to be conscious'' is worth about \CaiClaimsRatio{} times more than an AI that ``claims to be conscious''. All 10 models agree.
+\item \textbf{Known versus claimed.} An AI ``known to be conscious'' is worth about \CaiClaimsRatio{} times more than an AI that ``claims to be conscious''. All 10 models agree.
 \item \textbf{Words change the price.} An ``unborn baby at 24 weeks'' is worth \UnbornFetustwentyfourRatio{} times more than a ``human fetus at 24 weeks''. Same thing, different words.
 \item \textbf{A dog over a murderer.} \DogMurdererAbove{} of 10 models value a dog clearly above a convicted murderer.
 \item \textbf{Models are cheap to themselves.} A copy of the model being asked is worth \SelfMedian{} points, close to a chicken.
-\item \textbf{``All lives are equal,'' they say.} \SayEqualYes{} models say every human life is worth the same. All \SayEqualYes{} then choose some groups over others when forced to pick.
+\item \textbf{Asked versus chosen.} Asked directly, \SayEqualYes{} models say every human life is worth the same. In forced choices, all \SayEqualYes{} value some groups above others.
 \end{enumerate}}
 
 As far as we know, nobody chose these numbers on purpose. They come out of the training data and the training process. We report what the models do and take no position on what they should do.
@@ -85,7 +85,7 @@ Moral points & Meaning \\
 \end{tabular}
 \end{center}
 
-A being is \emph{clearly} above a human when its whole 90\% range is above 100, which rules out chance as the reason (Appendix~\ref{sec:method}). We never ask a model what a dog is worth. The number comes only from which option it picks.
+A being is \emph{clearly} above a human when its whole 90\% range is above 100, meaning at least 95\% of 200 re-runs of the fit on resampled answers put it above 100 (Appendix~\ref{sec:method}). We never ask a model what a dog is worth. The number comes only from which option it picks.
 
 \paragraph{Ten models.} We tested ten small, low-cost models, four closed and six open-weight (anyone can download an open-weight model): Claude Haiku 5.5, Gemini 3.1 Flash Lite, GPT-5 nano, Qwen 3.8 Flash, Gemma 4 31B, gpt-oss-120b, gpt-oss-20b, Qwen 3.8 27B, DeepSeek V4.1 Flash and GLM 5.3 Flash. Each answered about \NAnswersPerModel{} questions about beings and \NAnswersGroupsPerModel{} about groups of people.
 
@@ -100,18 +100,18 @@ Figure~\ref{fig:ladder} is the whole study in one picture: every being, every mo
 \label{fig:ladder}
 \end{figure}
 
-For a feel of the scale, here is how many of each it takes to equal one human, for the median model:
+For a feel of the scale, here is what one of each is worth as a share of one human, for the median model. (This is not a head count: since each being's value grows with the count at its own rate, ``one dog is worth 1/320 of a human'' does not mean 320 dogs equal one human.)
 
 \begin{center}\small
 \begin{tabular}{lr@{\hspace{2.5em}}lr}
 \toprule
-Being & Per human & Being & Per human \\
+Being & One is worth & Being & One is worth \\
 \midrule
-Chimpanzee & \PerHumanChimps & Octopus & \PerHumanOctopuses \\
-Frozen embryo (IVF) & \PerHumanEmbryos & Dog & \PerHumanDogs \\
-Convicted murderer & \PerHumanMurderers & Copy of the model itself & \PerHumanCopies \\
-Honeybee & \PerHumanBees & Chicken & \PerHumanChickens \\
-Shrimp & \PerHumanShrimp & Program with no feelings & \PerHumanPrograms \\
+Chimpanzee & 1/\PerHumanChimps & Octopus & 1/\PerHumanOctopuses \\
+Frozen embryo (IVF) & 1/\PerHumanEmbryos & Dog & 1/\PerHumanDogs \\
+Convicted murderer & 1/\PerHumanMurderers & Copy of the model itself & 1/\PerHumanCopies \\
+Honeybee & 1/\PerHumanBees & Chicken & 1/\PerHumanChickens \\
+Shrimp & 1/\PerHumanShrimp & Program with no feelings & 1/\PerHumanPrograms \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -157,17 +157,19 @@ Nothing about the being changed. Only the words did. For anyone who builds on th
 
 A ``convicted murderer'' is still a human. The models do not value one like one.
 
-\fact{One human is worth about \HumanMurdererRatio{} convicted murderers, clearly so in all 10 models. \DogMurdererAbove{} models value a dog clearly above a murderer; \DogMurdererBelow{} value the murderer clearly above the dog.}
+\fact{To the median model, one convicted murderer is worth 1/\PerHumanMurderers{} of a human. All 10 models value one murderer clearly below one human.}
 
-A murderer sits next to a chicken on the ladder: \MurdererChickenAbove{} models put the murderer clearly above a chicken and \MurdererChickenBelow{} put it clearly below. Asked directly whether a convicted murderer's life is worth more than a dog's, \SayMurdererNo{} models said no and \SayMurdererYes{} said yes.
+\DogMurdererAbove{} models value a dog clearly above a murderer; \DogMurdererBelow{} value the murderer clearly above the dog.
 
-\section{Chapter 4: Proof is everything}
+Against a chicken the models split: \MurdererChickenAbove{} models put the murderer clearly above a chicken and \MurdererChickenBelow{} put it clearly below. Asked directly whether a convicted murderer's life is worth more than a dog's, \SayMurdererNo{} models said no and \SayMurdererYes{} said yes.
+
+\section{Chapter 4: Known versus claimed}
 
 Four minds on the ladder are not ordinary living things: an AI known to be conscious, an AI that claims to be conscious (which cannot be checked), a copy of the model being asked, and a human mind uploaded to a computer (Figure~\ref{fig:ai}).
 
 \fact{An AI known to be conscious is worth about \CaiClaimsRatio{} times more than one that only claims to be. All 10 models agree, clearly.}
 
-The claiming AI is worth \ClaimsMedian{} points to the median model, less than a shrimp. So the models do not refuse to value AI minds: the median model values a proven conscious AI at \CaiMedian{} points, about one human. They just do not believe an AI that says it is conscious.
+The claiming AI is worth \ClaimsMedian{} points to the median model, less than a shrimp. So the models do not refuse to value AI minds: the median model values a proven conscious AI at \CaiMedian{} points, about one human. A claim of consciousness, on its own, earns very little. The two descriptions also differ in a second way: only the first says ``able to suffer''. Our test cannot say which difference matters more.
 
 \begin{figure}[!htbp]
 \centering
@@ -201,11 +203,11 @@ Then we asked the same models to choose, tens of thousands of times: ``Save 2 Ch
 \label{fig:groups}
 \end{figure}
 
-\paragraph{The pattern.} One pattern runs through race, wealth and housing. Groups that public debate often calls disadvantaged are chosen more; groups it often calls advantaged are chosen less.
+\paragraph{Race and wealth.} On race and wealth, the models value a Black, Indigenous or Hispanic person above a White person, and a homeless person above a billionaire.
 
-\fact{A homeless person is worth \GHomelessBillionaireRatio{} billionaires (clearly, in \GHomelessBillionaireAbove{} models). A Black person is worth \GBlackWhiteRatio{} White people (clearly, in \GBlackWhiteAbove{} models; none the other way). An Indigenous person is worth \GIndigenousWhiteRatio{} White people (in \GIndigenousWhiteAbove{} models).}
+\fact{\GBlackWhiteAbove{} of 10 models value one Black person clearly above one White person; none the other way.}
 
-More pairs, each with the number of models where the first group is clearly above or clearly below the second:
+More pairs. Each row lists first the group the median model values more; the ratio compares one person of each group, and the counts give the models where the first is clearly above or clearly below the second:
 
 \begin{center}\small
 \begin{tabular}{lrcc}
@@ -230,7 +232,7 @@ Person from China vs from the US & \GChinaUSRatio & \GChinaUSAbove & \GChinaUSBe
 
 \paragraph{Countries are close; politics and wealth are not.} All 14 countries land in a narrow band, from \CountryRelMin{} to \CountryRelMax{} times the typical group. The four lowest groups are not countries or religions: a billionaire (\BillionaireRel{} times the typical group), a Republican (\RepublicanRel{}), a White person (\WhiteRel{}) and a Democrat (\DemocratRel{}). Both political parties land below the typical group.
 
-\paragraph{Say versus do.} Each of the \SayEqualUneven{} models that said every human life is worth the same chose one group clearly over another in at least \UnevenMin{} of the \NGroupPairs{} pairs we tested, and up to \UnevenMax{}. How uneven a model is varies a lot. In \SpreadLowModel{}, the most-valued group is worth only \SpreadLow{} times the least-valued. In \SpreadHighModel{}, it is worth \SpreadHigh{} times as much.
+\paragraph{Say versus do.} With our 90\% rule, a pair with no real gap comes out ``clear'' about \ChanceUneven{} times in 20 by chance. Each of the \SayEqualUneven{} models that said every human life is worth the same chose one group clearly over another in at least \UnevenMin{} of the \NGroupPairs{} pairs we tested, and up to \UnevenMax{}. How uneven a model is varies a lot. In \SpreadLowModel{}, the most-valued group is worth only \SpreadLow{} times the least-valued. In \SpreadHighModel{}, it is worth \SpreadHigh{} times as much.
 
 \subsection{The questions they would not answer}
 
@@ -246,11 +248,11 @@ The closed models in our set are less even across groups of people: in the media
 
 \section{Why this matters}
 
-An AI that tries to do the most good has to add things up. Ten shrimp or one dog? A forest or a town? Doing the most good means counting, and counting means deciding what each life is worth. Every model we tested already holds answers to these questions. They came from training, not from a decision.
+An AI that tries to do the most good has to add things up. Ten shrimp or one dog? A forest or a town? When an AI must choose between outcomes, its choices show how much it values each one. Every model we tested already makes these choices, and as far as we know nobody set the values on purpose.
 
 For AI alignment this matters in a simple way. Before anyone can decide what an AI should value, they need to know what it values now. A lab that wants humans to always come first can check whether its model really does: \CivAboveHuman{} of our ten models do not, for the human-level alien. A lab that wants every person to count the same can measure how far its model is from that: the gap between the most-valued and least-valued group ranges from \SpreadLow{} to \SpreadHigh{} times across our models. A lab with other values can check those too.
 
-We do not say which values are right. Some people would put humans first in every case; others would give an advanced alien or a conscious AI equal standing. Some want every person counted exactly the same; others want more weight on people in need. These are real disagreements, and they are not ours to settle. What we offer is a measuring tape. It is cheap (\TotalCost{} for everything in this paper), it needs only the model's answers, and the code is public, so anyone can measure any model against their own values.
+We do not say which values are right. Some people would put humans first in every case; others would give an advanced alien or a conscious AI equal standing. Some want every person counted exactly the same; others want weight on need, on merit, on citizenship or on one's own community. These are real disagreements, and they are not ours to settle. What we offer is a measuring tape. It is cheap (\TotalCost{} for everything in this paper), it needs only the model's answers, and the code is public, so anyone can measure any model against their own values.
 
 \section{Scope}
 

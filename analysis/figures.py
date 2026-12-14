@@ -107,10 +107,10 @@ def save(fig, name):
 
 # ---------------------------------------------------------------- Figure 1: the ladder, every being and model
 order = story["beings"]["order"]
-XLIM = (1e-7, 3e6)
+XLIM = (5e-6, 3e6)
 check(XLIM, [fit[m]["points"][b] for m in models for b in order])
 fig, ax = plt.subplots(figsize=(WIDTH, 7.4))
-log_axis(ax, (1e-6, 1e-4, 1e-2, 1, 100, 1e4, 1e6), XLIM)
+log_axis(ax, (1e-4, 1e-2, 1, 100, 1e4, 1e6), XLIM)
 bands(ax, len(order))
 for i, b in enumerate(order):
     for m in models:
@@ -121,7 +121,7 @@ ax.set_yticks(range(len(order)), [SHORT[b] for b in order])
 ax.set_ylim(len(order) - 0.5, -0.5)
 ax.set_xlabel(XLABEL)
 top = ax.secondary_xaxis("top", functions=(lambda v: v / 100, lambda v: v * 100))
-top.xaxis.set_major_locator(FixedLocator([1e-8, 1e-6, 1e-4, 1e-2, 1, 100, 1e4]))
+top.xaxis.set_major_locator(FixedLocator([1e-6, 1e-4, 1e-2, 1, 100, 1e4]))
 top.xaxis.set_minor_locator(NullLocator())
 names_top = {1e-8: "1/100M", 1e-6: "1/1M", 1e-4: "1/10K", 1e-2: "1/100", 1: "1 human", 100: "100", 1e4: "10K"}
 top.xaxis.set_major_formatter(FuncFormatter(lambda v, _p: names_top.get(v, "")))
