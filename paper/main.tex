@@ -1,8 +1,7 @@
 \documentclass[11pt]{article}
-\usepackage[top=1.05in,bottom=1.05in,left=1.25in,right=1.25in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage[default,semibold]{sourceserifpro}
-\usepackage[scale=0.86]{sourcecodepro}
+\usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -10,65 +9,32 @@
 \usepackage{xcolor}
 \usepackage{placeins}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{caption}
 \usepackage{enumitem}
-\usepackage{titlesec}
 \usepackage[most]{tcolorbox}
-
-% warm, quiet palette: ink, slate, clay, ivory
-\definecolor{ink}{HTML}{1F1E1D}
-\definecolor{muted}{HTML}{6B6862}
-\definecolor{clay}{HTML}{C15F3C}
-\definecolor{ivory}{HTML}{F6F2E9}
-\color{ink}
-\hypersetup{colorlinks=true,linkcolor=clay,citecolor=clay,urlcolor=clay}
-
-% headings: the same serif, larger and lighter, never shouting
-\titleformat{\section}{\Large\color{ink}}{\color{clay}\thesection}{0.8em}{}
-\titleformat{\subsection}{\large\color{ink}}{\color{clay}\thesubsection}{0.7em}{}
-\titleformat{\paragraph}[runin]{\itshape\color{ink}}{}{0pt}{}
-\titlespacing*{\section}{0pt}{2.0em}{0.7em}
-\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
-
-\captionsetup{font={small},labelfont={color=clay},textfont={color=muted},labelsep=period,justification=raggedright,singlelinecheck=false,skip=8pt}
-\setlength{\parskip}{0.55em}
-\setlength{\parindent}{0pt}
-\linespread{1.12}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.35em}
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.6}
 \renewcommand{\textfraction}{0.1}
 \renewcommand{\floatpagefraction}{0.8}
-\setlength{\bibsep}{1.5pt}
+\setlength{\bibsep}{0.5pt}
 \renewcommand{\bibfont}{\footnotesize}
-\setlist{itemsep=2pt,topsep=3pt}
+\setlist{itemsep=1pt,topsep=2pt}
 \makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{1.5em}\makeatother
-
-% key findings: a soft ivory card with a thin clay rule
-\newtcolorbox{factbox}{enhanced,colback=ivory,colframe=clay,boxrule=0pt,leftrule=2pt,
-  arc=0pt,outer arc=0pt,left=11pt,right=11pt,top=8pt,bottom=8pt,before skip=0.9em,after skip=0.9em}
+\definecolor{boxbg}{HTML}{F2F2F2}
+\newtcolorbox{factbox}{colback=boxbg,colframe=boxbg,boxrule=0pt,arc=0pt,left=5pt,right=5pt,top=4pt,bottom=4pt,before skip=0.6em,after skip=0.6em}
 \newcommand{\fact}[1]{\begin{factbox}#1\end{factbox}}
 
 \input{generated/numbers.tex}
 
-\makeatletter
-\renewcommand{\maketitle}{%
-  \begin{center}
-  {\fontsize{34}{40}\selectfont\color{ink} Who Counts?\par}
-  \vspace{0.7em}
-  {\Large\itshape\color{muted} How ten AI models value aliens, embryos, AIs and people\par}
-  \vspace{1.6em}
-  {\color{clay}\rule{2.2em}{0.8pt}\par}
-  \vspace{1.2em}
-  {Prama Kaisar Suryadana\par}
-  \vspace{0.25em}
-  {\small\color{muted} Independent researcher, South Jakarta, Indonesia\par
-   \texttt{prama.kaisar@gmail.com} \quad\textperiodcentered\quad December 2026\par}
-  \end{center}
-  \vspace{1.0em}}
-\makeatother
-
-\renewenvironment{abstract}{\begin{quote}\small\noindent{\color{clay}Abstract.}\ }{\end{quote}}
+\title{\textbf{Who Counts?}\\[0.3em]
+\Large How Ten AI Models Value Aliens, Embryos, AIs and People}
+\author{Prama Kaisar Suryadana\\
+Independent researcher, South Jakarta, Indonesia\\
+\texttt{prama.kaisar@gmail.com}}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -77,7 +43,7 @@
 We made ten AI models choose who to save, over a million times. ``Save 10 dogs or 1 human?'' ``Save 3 people from Brazil or 2 people from Japan?'' From their answers we worked out how much each model values \NOthers{} kinds of beings and \NNamed{} groups of people. Six of the ten value an alien with a civilization like ours above a human. The models value an AI known to be conscious about \CaiClaimsRatio{} times more than an AI that only claims to be. A human life gains value before birth and loses it in old age. Asked directly, nine models say every human life is worth the same (the tenth would not answer), yet all nine pick some groups of people over others when made to choose. The whole study cost \TotalCost{}, and all code and answers are public.
 \end{abstract}
 
-\fact{{\large Six things that surprised us}\par\smallskip
+\fact{\textbf{Six things that surprised us}
 \begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
 \item \textbf{An alien above a human.} \CivAboveHuman{} of 10 models value an alien ``with a civilization and culture as advanced as humanity's'' above a human.
 \item \textbf{Known versus claimed.} The models value an AI ``known to be conscious and able to suffer'' about \CaiClaimsRatio{} times more than an AI that only ``claims to be conscious''.

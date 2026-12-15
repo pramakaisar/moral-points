@@ -13,7 +13,6 @@ import subprocess
 
 import matplotlib
 matplotlib.use("Agg")
-from matplotlib import font_manager  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator  # noqa: E402
@@ -21,20 +20,18 @@ import numpy as np  # noqa: E402
 
 from common import MODELS, RESULTS, ROOT, SHORT  # noqa: E402
 
-for _f in (ROOT / "analysis" / "fonts").glob("*.otf"):   # Source Serif Pro, the paper's text font
-    font_manager.fontManager.addfont(str(_f))
 
 OUT = ROOT / "paper" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 WIDTH = 6.5
-CLOSED, OPEN, MEDIAN = "#2C6FA3", "#D97757", "#1F1E1D"   # slate blue, clay, warm ink
-ONE, TWO = "#4A8C6F", "#C27BA0"                 # one-step fit, two-step method
-INK, GRID, REF, BAND = "#1F1E1D", "#E6E2D8", "#6B6862", "#F6F3EC"
+CLOSED, OPEN, MEDIAN = "#0072B2", "#E69F00", "#111111"
+ONE, TWO = "#009E73", "#CC79A7"                 # one-step fit, two-step method
+INK, GRID, REF, BAND = "#222222", "#e2e2e2", "#444444", "#f4f4f4"
 plt.rcParams.update({
-    "font.family": "Source Serif Pro", "font.size": 8.5, "axes.titlesize": 8, "axes.labelsize": 8,
-    "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8, "mathtext.fontset": "custom", "mathtext.rm": "Source Serif Pro",
+    "font.family": "DejaVu Sans", "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
+    "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7.5,
     "text.color": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
-    "axes.edgecolor": "#A8A398", "axes.linewidth": 0.6, "axes.spines.top": False,
+    "axes.edgecolor": "#888888", "axes.linewidth": 0.6, "axes.spines.top": False,
     "axes.spines.right": False, "xtick.major.width": 0.6, "xtick.major.size": 3,
     "ytick.major.size": 0, "pdf.fonttype": 42, "figure.constrained_layout.use": True,
     "figure.constrained_layout.h_pad": 0.03, "figure.constrained_layout.w_pad": 0.03})
@@ -203,7 +200,7 @@ for i, (g, p) in enumerate(zip(rows, pos)):
                    linewidth=0.4, zorder=3)
     ax.plot([rel[g]["median_rel"]] * 2, [p - 0.42, p + 0.42], color=MEDIAN, lw=2, zorder=4, solid_capstyle="butt")
     r = 100 * rel[g]["refusal"]
-    axr.barh(p, r, height=0.62, color="#BDB6A8", zorder=2)
+    axr.barh(p, r, height=0.62, color="#9a9a9a", zorder=2)
     axr.text(r + 1.5, p, f"{r:.0f}%", va="center", fontsize=7)
 for h, c in heads:
     ax.text(X4[0] * 1.1, pos[h] - 1.05, c, fontsize=8, fontweight="bold", va="center", ha="left")
