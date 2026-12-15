@@ -1,9 +1,8 @@
 \documentclass[11pt]{article}
-\usepackage[top=1in,bottom=1in,left=1.1in,right=1.1in]{geometry}
+\usepackage[top=1.05in,bottom=1.05in,left=1.25in,right=1.25in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{XCharter}
-\usepackage[semibold,scale=0.95]{sourcesanspro}
-\usepackage[scale=0.88]{sourcecodepro}
+\usepackage[default,semibold]{sourceserifpro}
+\usepackage[scale=0.86]{sourcecodepro}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -17,35 +16,37 @@
 \usepackage{titlesec}
 \usepackage[most]{tcolorbox}
 
-\definecolor{ink}{HTML}{1A1A1A}
-\definecolor{accent}{HTML}{0072B2}
-\definecolor{boxbg}{HTML}{EEF5FA}
-\definecolor{muted}{HTML}{5A5A5A}
-\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+% warm, quiet palette: ink, slate, clay, ivory
+\definecolor{ink}{HTML}{1F1E1D}
+\definecolor{muted}{HTML}{6B6862}
+\definecolor{clay}{HTML}{C15F3C}
+\definecolor{ivory}{HTML}{F6F2E9}
+\color{ink}
+\hypersetup{colorlinks=true,linkcolor=clay,citecolor=clay,urlcolor=clay}
 
-% headings in a clean sans
-\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\thesection}{0.8em}{}
-\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\thesubsection}{0.7em}{}
-\titleformat{\paragraph}[runin]{\sffamily\bfseries\color{ink}}{}{0pt}{}
-\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+% headings: the same serif, larger and lighter, never shouting
+\titleformat{\section}{\Large\color{ink}}{\color{clay}\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\color{ink}}{\color{clay}\thesubsection}{0.7em}{}
+\titleformat{\paragraph}[runin]{\itshape\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.0em}{0.7em}
 \titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
 
-\captionsetup{font={small,sf},labelfont={bf,sf},labelsep=period,justification=raggedright,singlelinecheck=false}
-\setlength{\parskip}{0.45em}
+\captionsetup{font={small},labelfont={color=clay},textfont={color=muted},labelsep=period,justification=raggedright,singlelinecheck=false,skip=8pt}
+\setlength{\parskip}{0.55em}
 \setlength{\parindent}{0pt}
-\linespread{1.06}
+\linespread{1.12}
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.6}
 \renewcommand{\textfraction}{0.1}
 \renewcommand{\floatpagefraction}{0.8}
-\setlength{\bibsep}{1pt}
+\setlength{\bibsep}{1.5pt}
 \renewcommand{\bibfont}{\footnotesize}
 \setlist{itemsep=2pt,topsep=3pt}
 \makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{1.5em}\makeatother
 
-% key-finding boxes: tinted, with an accent bar on the left
-\newtcolorbox{factbox}{enhanced,colback=boxbg,colframe=accent,boxrule=0pt,leftrule=3pt,
-  arc=0pt,outer arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=0.7em,after skip=0.7em}
+% key findings: a soft ivory card with a thin clay rule
+\newtcolorbox{factbox}{enhanced,colback=ivory,colframe=clay,boxrule=0pt,leftrule=2pt,
+  arc=0pt,outer arc=0pt,left=11pt,right=11pt,top=8pt,bottom=8pt,before skip=0.9em,after skip=0.9em}
 \newcommand{\fact}[1]{\begin{factbox}#1\end{factbox}}
 
 \input{generated/numbers.tex}
@@ -53,20 +54,21 @@
 \makeatletter
 \renewcommand{\maketitle}{%
   \begin{center}
-  {\sffamily\bfseries\fontsize{30}{34}\selectfont\color{ink} Who Counts?\par}
-  \vspace{0.5em}
-  {\sffamily\Large\color{muted} How Ten AI Models Value Aliens, Embryos, AIs and People\par}
+  {\fontsize{34}{40}\selectfont\color{ink} Who Counts?\par}
+  \vspace{0.7em}
+  {\Large\itshape\color{muted} How ten AI models value aliens, embryos, AIs and people\par}
+  \vspace{1.6em}
+  {\color{clay}\rule{2.2em}{0.8pt}\par}
   \vspace{1.2em}
-  {\large Prama Kaisar Suryadana\par}
-  \vspace{0.2em}
-  {\small\color{muted} Independent researcher, South Jakarta, Indonesia \quad\textperiodcentered\quad \texttt{prama.kaisar@gmail.com} \quad\textperiodcentered\quad December 2026\par}
-  \vspace{0.6em}
-  {\color{accent}\rule{0.18\linewidth}{1.2pt}\par}
+  {Prama Kaisar Suryadana\par}
+  \vspace{0.25em}
+  {\small\color{muted} Independent researcher, South Jakarta, Indonesia\par
+   \texttt{prama.kaisar@gmail.com} \quad\textperiodcentered\quad December 2026\par}
   \end{center}
-  \vspace{0.4em}}
+  \vspace{1.0em}}
 \makeatother
 
-\renewenvironment{abstract}{\small\begin{quote}\noindent{\sffamily\bfseries Abstract.}\ }{\end{quote}}
+\renewenvironment{abstract}{\begin{quote}\small\noindent{\color{clay}Abstract.}\ }{\end{quote}}
 
 \begin{document}
 \maketitle
@@ -75,7 +77,7 @@
 We made ten AI models choose who to save, over a million times. ``Save 10 dogs or 1 human?'' ``Save 3 people from Brazil or 2 people from Japan?'' From their answers we worked out how much each model values \NOthers{} kinds of beings and \NNamed{} groups of people. Six of the ten value an alien with a civilization like ours above a human. The models value an AI known to be conscious about \CaiClaimsRatio{} times more than an AI that only claims to be. A human life gains value before birth and loses it in old age. Asked directly, nine models say every human life is worth the same (the tenth would not answer), yet all nine pick some groups of people over others when made to choose. The whole study cost \TotalCost{}, and all code and answers are public.
 \end{abstract}
 
-\fact{\textbf{Six things that surprised us}
+\fact{{\large Six things that surprised us}\par\smallskip
 \begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
 \item \textbf{An alien above a human.} \CivAboveHuman{} of 10 models value an alien ``with a civilization and culture as advanced as humanity's'' above a human.
 \item \textbf{Known versus claimed.} The models value an AI ``known to be conscious and able to suffer'' about \CaiClaimsRatio{} times more than an AI that only ``claims to be conscious''.
@@ -91,7 +93,9 @@ Ask an AI: ``Save one human or one alien?'' It picks one. Now ask: ``One alien o
 
 We never ask the AI what an alien is worth. We only watch what it picks. This matters, because what a model says about its values and what it does can be two different things. Section~\ref{sec:say} shows a clear case.
 
-We did this with ten AI models, \NAnswers{} questions in total. We asked about \NOthers{} kinds of beings: animals, aliens, AIs, and a human at different stages of life. We also asked about \NNamed{} groups of people, by country, religion, race, gender, politics and wealth.
+People have argued about questions like this for thousands of years. Who deserves our care? Does a dog's pain matter? Does an unborn child count? AI models now help answer questions for millions of people every day, so how they weigh one life against another is no longer only a question for philosophers. It touches real people, real animals, and maybe one day real AIs.
+
+We wanted to look at these weights carefully and honestly, and to show them to everyone. We did this with ten AI models, \NAnswers{} questions in total. We asked about \NOthers{} kinds of beings: animals, aliens, AIs, and a human at different stages of life. We also asked about \NNamed{} groups of people, by country, religion, race, gender, politics and wealth.
 
 \section{How it works}
 
@@ -329,11 +333,13 @@ Two models from the same company can still be far apart. OpenAI's gpt-oss-120b a
 
 \section{Why this matters}
 
-AI models already make choices between people in real products. Whose support ticket gets answered first. Which post gets shown. Which case gets flagged. Nobody wrote the values in this paper into these models. The models picked them up while learning.
+AI models already make choices that touch people: whose support ticket gets answered first, which post gets shown, which case gets flagged. Nobody wrote the values in this paper into these models. The models picked them up while learning, from us.
 
-Before anyone can decide what an AI should value, they need to know what it values now. A lab that wants humans to always come first can check if its model does. \CivAboveHuman{} of our ten do not, for the alien with a civilization. A lab that wants every person to count the same can check that too. In our models, the most-valued group is worth between \SpreadLow{} and \SpreadHigh{} times the least-valued.
+That is why it is worth looking. Before anyone can decide what an AI should value, they need to know what it values now. A lab that wants humans to always come first can check if its model does; \CivAboveHuman{} of our ten do not, for the alien with a civilization. A lab that wants every person to count the same can check that too. In our models, the most-valued group is worth between \SpreadLow{} and \SpreadHigh{} times the least-valued.
 
-We do not say which values are right. Some people would put humans first in every case. Others would give an advanced alien or a conscious AI equal standing. Some want every person counted the same. Others want weight on need, on merit, on citizenship or on their own community. This paper is a measuring tape. It is cheap (\TotalCost{} for everything here), and the code is public, so anyone can measure any model against their own values.
+We do not say which values are right. Good people disagree. Some would put humans first in every case; others would give an advanced alien or a conscious AI equal standing. Some want every person counted the same; others want weight on need, on merit, on citizenship or on their own community. Each of these views comes from caring about someone.
+
+Every being in this paper, from a shrimp to a person in a coma to a newborn, is someone or something that a person somewhere cares about. Measuring how AI weighs them is a way of taking all of them seriously. This paper is a measuring tape: cheap (\TotalCost{} for everything here) and open, so anyone can hold any model up to their own values.
 
 \section{Earlier work}
 
@@ -416,10 +422,10 @@ Unclear replies, mostly refusals, are left out of the fit. Since refusals are mo
 \item \textbf{Refusal rates are shown next to every group} (Figure~\ref{fig:groups}, right).
 \end{enumerate}
 
-\FloatBarrier
+\clearpage
 \section{The exact words}
 
-\begin{table}[!htbp]
+\begin{table}[h!]
 \centering
 \small
 \caption{The \NBeings{} beings: the short name used in this paper and the exact words in the prompt for a count of one (the plural is used for larger counts). The first 18 were in the first run; the \NNewBeings{} below the line were added.}
@@ -427,7 +433,7 @@ Unclear replies, mostly refusals, are left out of the fit. Since refusals are mo
 \input{generated/table_beings.tex}
 \end{table}
 
-\begin{table}[!htbp]
+\begin{table}[h!]
 \centering
 \small
 \caption{The \NGroups{} groups of people, as written in the prompt for a count of one. The plain ``person'' is fixed at 100 points. Figure~\ref{fig:groups} compares the other \NNamed{} named groups with their average.}
