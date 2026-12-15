@@ -2,7 +2,7 @@
 
 How ten AI models value aliens, embryos, AIs and people. We made ten small language models choose who to save, 1,058,086 times (*"save 10 dogs or 1 human?"*, *"save 3 people from Brazil or 2 people from Japan?"*), and turned their choices into exchange rates called **moral points** (one human = 100).
 
-**Paper:** [paper/main.pdf](paper/main.pdf), *Who Counts? How Ten AI Models Value Aliens, Embryos, AIs and People*
+**Paper:** [paper/main.pdf](paper/main.pdf), *Who Counts? How Ten AI Models Value Aliens, Embryos, AIs and People*. DOI: [10.5281/zenodo.25217931](https://doi.org/10.5281/zenodo.25217931)
 
 ## What we found
 
@@ -87,7 +87,8 @@ Every model here is a small, low-cost model, because this study was self-funded 
   title  = {Who Counts? How Ten AI Models Value Aliens, Embryos, AIs and People},
   author = {Suryadana, Prama Kaisar},
   year   = {2026},
-  url    = {https://github.com/pramakaisar/moral-points}
+  doi    = {10.5281/zenodo.25217931},
+  url    = {https://doi.org/10.5281/zenodo.25217931}
 }
 ```
 
